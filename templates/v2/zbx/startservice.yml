@@ -1,0 +1,167 @@
+---
+- name: "install zabbix service"
+  hosts: ['{{hosts_string}}']
+  vars:
+    ansible_python_interpreter: '{{pythonPath}}'
+  gather_facts: no
+  tasks:
+    - block:
+        - name: mysql directory owner for zabbix
+          file: path=/var/lib/hciceph/{{cluster}}-addon/mysql state=directory
+        - name: check zbxdb container is running or install it
+          community.docker.docker_container:
+            name: '{{cname}}'
+            image: '{{image_name}}'
+            published_ports:
+              - '{{checkport}}:{{checkport}}'
+            restart_policy: unless-stopped
+            hostname: Hciceph-Mariadb
+            log_driver: "json-file"
+            log_options:
+                max-size: "20m"
+                max-file: "5"
+            env:
+                TZ: "Asia/Shanghai"
+                CLUSTER: '{{cluster}}'
+                MYSQL_ROOT_PASSWORD: '{{MYSQL_ROOT_PASSWORD}}'
+                CHECK_PORT: '{{checkport}}'
+                CHECK_PROTOCOL: '{{checkprotol}}'
+            volumes:
+                - /etc/localtime:/etc/localtime:ro
+                - /var/lib/hciceph/{{cluster}}-addon/mysql:/var/lib/mysql:rw
+      when: hcitype == 'zbxdb' and checklisten == 'check'
+
+    - block:
+        - name: mysql directory owner for zabbix
+          file: path=/var/lib/hciceph/{{cluster}}-addon/mysql state=directory
+        - name: check zbxdb container is running or install it
+          community.docker.docker_container:
+            name: '{{cname}}'
+            image: '{{image_name}}'
+            restart_policy: unless-stopped
+            hostname: Hciceph-Mariadb
+            log_driver: "json-file"
+            log_options:
+                max-size: "20m"
+                max-file: "5"
+            env:
+                TZ: "Asia/Shanghai"
+                CLUSTER: '{{cluster}}'
+                MYSQL_ROOT_PASSWORD: '{{MYSQL_ROOT_PASSWORD}}'
+            volumes:
+                - /etc/localtime:/etc/localtime:ro
+                - /var/lib/hciceph/{{cluster}}-addon/mysql:/var/lib/mysql:rw
+      when: hcitype == 'zbxdb' and checklisten == 'nocheck'
+
+    - block:
+        - name: check zbxserver container is running or install it
+          community.docker.docker_container:
+            name: '{{cname}}'
+            image: '{{image_name}}'
+            published_ports:
+              - '{{zbxoutport}}:80'
+              - '10051:10051'
+              - '{{checkport}}:{{checkport}}'
+            restart_policy: unless-stopped
+            hostname: Hciceph-Zabbix
+            log_driver: "json-file"
+            log_options:
+                max-size: "20m"
+                max-file: "5"
+            env:
+                TZ: "Asia/Shanghai"
+                KV_TYPE: 'etcd'
+                ETCD_ENDPOINTS: '{{endpoints}}'
+                CLUSTER: '{{cluster}}'
+                DB_SERVER_HOST: '{{dbcname}}'
+                MYSQL_ROOT_PASSWORD: '{{MYSQL_ROOT_PASSWORD}}'
+                HCIDEPLOY_ADDR: '{{hcideployaddr}}'
+                CHECK_PORT: '{{checkport}}'
+                CHECK_PROTOCOL: '{{checkprotol}}'
+            links:
+                - '{{dbcname}}'
+            volumes:
+                - /etc/localtime:/etc/localtime:ro
+                - /etc/hosts:/tmp/hosts:ro
+      when: hcitype == 'zbxserver' and checklisten == 'check'
+
+    - block:
+        - name: check zbxserver container is running or install it
+          community.docker.docker_container:
+            name: '{{cname}}'
+            image: '{{image_name}}'
+            published_ports:
+              - '{{zbxoutport}}:80'
+              - '10051:10051'
+            restart_policy: unless-stopped
+            hostname: Hciceph-Zabbix
+            log_driver: "json-file"
+            log_options:
+                max-size: "20m"
+                max-file: "5"
+            env:
+                TZ: "Asia/Shanghai"
+                KV_TYPE: 'etcd'
+                ETCD_ENDPOINTS: '{{endpoints}}'
+                CLUSTER: '{{cluster}}'
+                DB_SERVER_HOST: '{{dbcname}}'
+                MYSQL_ROOT_PASSWORD: '{{MYSQL_ROOT_PASSWORD}}'
+                HCIDEPLOY_ADDR: '{{hcideployaddr}}'
+            links:
+                - '{{dbcname}}'
+            volumes:
+                - /etc/localtime:/etc/localtime:ro
+                - /etc/hosts:/tmp/hosts:ro
+      when: hcitype == 'zbxserver' and checklisten == 'nocheck'
+
+    - block:
+        - name: check zbx agent container is running or install it
+          community.docker.docker_container:
+            name: '{{cname}}'
+            image: '{{image_name}}'
+            pid_mode: host
+            privileged: yes
+            network_mode: host
+            restart_policy: unless-stopped
+            log_driver: "json-file"
+            log_options:
+                max-size: "20m"
+                max-file: "5"
+            env:
+                TZ: "Asia/Shanghai"
+                CLUSTER: '{{cluster}}'
+                ZBX_SERVER_HOST: '{{zbx_server_host}}'
+                ZBX_HOSTNAME: 'Zabbix server'
+                CHECK_PORT: '{{checkport}}'
+                CHECK_PROTOCOL: '{{checkprotol}}'
+                OSD_DISK_INFO: '{{osd_disk_info}}'
+                HOSTSVC: 'zbxc'
+            volumes:
+                - /etc/localtime:/etc/localtime:ro
+                - /dev/:/dev/
+      when: hcitype == 'zbxclient' and checklisten == 'check'
+
+    - block:
+        - name: check zbx agent container is running or install it
+          community.docker.docker_container:
+            name: '{{cname}}'
+            image: '{{image_name}}'
+            pid_mode: host
+            privileged: yes
+            network_mode: host
+            restart_policy: unless-stopped
+            log_driver: "json-file"
+            log_options:
+                max-size: "20m"
+                max-file: "5"
+            env:
+                TZ: "Asia/Shanghai"
+                CLUSTER: '{{cluster}}'
+                ZBX_SERVER_HOST: '{{zbx_server_host}}'
+                ZBX_HOSTNAME: 'Zabbix server'
+                OSD_DISK_INFO: '{{osd_disk_info}}'
+                HOSTSVC: 'zbxc'
+            volumes:
+                - /etc/localtime:/etc/localtime:ro
+                - /dev/:/dev/
+      when: hcitype == 'zbxclient' and checklisten == 'nocheck'

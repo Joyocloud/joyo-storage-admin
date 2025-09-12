@@ -1,0 +1,8 @@
+---
+- name: "init config service"
+  hosts: ['{{hosts_string}}']
+  gather_facts: no
+  tasks:
+    - name: run init config docker
+      shell: docker run --name={{cname}} --rm -e TZ="Asia/Shanghai" -v /etc/localtime:/etc/localtime:ro -e KV_TYPE=etcd -e ETCD_ENDPOINTS={{endpoints}} -e CLUSTER={{cluster}} -v {{defaultfile}}:/etc/ceph/ceph.defaults {{image_name}} populate_kvstore
+

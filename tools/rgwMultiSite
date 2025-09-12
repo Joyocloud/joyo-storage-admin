@@ -1,0 +1,279 @@
+#!/usr/bin/env python3
+import json, argparse, commands, yaml
+import sys, os
+
+HostName = os.environ.get("HOSTNAME")
+Cluster = os.environ.get("CLUSTER")
+Port = "8080"
+Endpoint = "http://" + HostName + ":" + Port
+PeriodUpdate =  "radosgw-admin --cluster {} period update --commit".format(Cluster)
+
+HasError = False
+
+MasterFinished = "rgwMultSiteMasterFinish"
+SlaveFinished = "rgwMultSiteSlaveFinish"
+def checkIsMirror(args):
+    global HasError
+
+    if args.mode == 'master':
+        cmd = "hc obj .rgw.root get {} /tmp/{}".format(MasterFinished, MasterFinished)
+    else:
+        cmd = "hc obj .rgw.root get {} /tmp/{}".format(SlaveFinished, SlaveFinished)
+
+    if args.dryrun:
+        print cmd
+        return
+
+    (status, output) = commands.getstatusoutput(cmd)
+    if not status:
+        print "this operation has already finished"
+
+        if(args.ignore):
+            HasError = True
+        else:
+            exit(1)
+
+def setIsMirror(args):
+    if args.mode == 'master':
+        cmd = "hc obj .rgw.root put {} {}".format(MasterFinished, args.infile)
+    else:
+        cmd = "hc obj .rgw.root put {} {}".format(SlaveFinished, args.infile)
+
+    if args.dryrun:
+        print cmd
+        return
+
+    (status, output) = commands.getstatusoutput(cmd)
+    if status:
+        print "upload the finish sign is error"
+        exit(1)
+
+    print "finished the operation"
+
+def getcmdJson(cmd, verbose):
+    cmd += ' -f json'
+    if verbose:
+        print '\t', cmd
+
+    (status, output) = commands.getstatusoutput(cmd)
+    if status:
+        print "ERROR : *****************************Not Finish the command, stop it****************************"
+        print "ERROR : Find error for run command"
+        sys.exit(1)
+
+    return json.loads(output)
+
+def runCMD(cmd, args):
+    global HasError
+
+    if args.dryrun:
+        print cmd
+        return
+
+    if args.verbose:
+        print cmd
+
+    (status, output) = commands.getstatusoutput(cmd)
+    if status:
+        print "Error to run : {}".format(cmd)
+        print output
+
+        if(args.ignore):
+            HasError = True
+        else:
+            exit(1)
+
+def delDefault(args):
+    cmd = "radosgw-admin --cluster {} zonegroup remove --rgw-zonegroup=default --rgw-zone=default".format(Cluster)
+    runCMD(cmd, args)
+    runCMD(PeriodUpdate, args)
+
+    cmd = "radosgw-admin --cluster {} zone delete --rgw-zone=default".format(Cluster)
+    runCMD(cmd, args)
+    runCMD(PeriodUpdate, args)
+
+    cmd = "radosgw-admin --cluster {} zonegroup delete --rgw-zonegroup=default".format(Cluster)
+    runCMD(cmd, args)
+    runCMD(PeriodUpdate, args)
+
+    cmd = "hc config setany mon.* mon_allow_pool_delete true"
+    runCMD(cmd, args)
+
+    cmd = "ceph --cluster {} osd pool ls ".format(Cluster)
+    poolList = getcmdJson(cmd, args.verbose)
+
+    for pool in poolList:
+        if pool.find("default") >= 0:
+            cmd = "hc pool rm {} -f".format(pool)
+            runCMD(cmd, args)
+
+    cmd = "hc config setany mon.* mon_allow_pool_delete false"
+    runCMD(cmd, args)
+
+
+def outCephConf(args):
+    fileName = "/etc/ceph/{}.conf".format(Cluster)
+    try:
+        with open(fileName, "r") as f:
+            textLines = f.readlines()
+    except IOError as err:
+        msg = "Read File Error:" + str(err)
+        print msg
+        exit(1)
+
+    textLines.append("\n")
+    textLines.append("[client.rgw.{}]\n".format(HostName))
+    textLines.append("host = {}\n".format(HostName))
+    textLines.append('rgw frontends = "civetweb port=8080"\n')
+    textLines.append("rgw_zone={}\n".format(args.zone))
+    textLines.append("\n")
+
+    if args.dryrun:
+        print "file content: {}".format(fileName)
+        for line in textLines:
+            print '\t', line,
+        return
+
+    try:
+        with open(fileName, "w") as f:
+            f.writelines(textLines)
+    except IOError as err:
+        msg = "Write File Error:" + str(err)
+        print msg
+        exit(1)
+
+    cmd = "touch /tmp/.noUpdateCephConf"
+    runCMD(cmd, args)
+
+
+def masterSite(args):
+    cmd = "radosgw-admin --cluster {} realm create --rgw-realm={} --default".format(Cluster, args.realm)
+    runCMD(cmd, args)
+
+    cmd = "radosgw-admin --cluster {} zonegroup create --rgw-zonegroup={} --endpoints={} --rgw-realm={} --master --default".format(Cluster, args.zonegroup, Endpoint, args.realm)
+    runCMD(cmd, args)
+
+    cmd = "radosgw-admin --cluster {} zone create --rgw-zonegroup={} --rgw-zone={} --master --default --endpoints={}".format(Cluster, args.zonegroup, args.zone, Endpoint)
+    runCMD(cmd, args)
+
+    if args.deldefault:
+        delDefault(args)
+
+    if not HasError:
+        outCephConf(args)
+
+    cmd = 'radosgw-admin --cluster {} user create --uid="synchronization-user" --display-name="Synchronization User" --system'.format(Cluster)
+    runCMD(cmd, args)
+
+    cmd = "radosgw-admin --cluster {} user info --uid=synchronization-user".format(Cluster)
+
+    if args.dryrun:
+        print cmd
+        print "dryrun can only test here"
+        exit(0)
+
+    print "get key : " + cmd
+    (status, output) = commands.getstatusoutput(cmd)
+    if status:
+        print "ERROR : *****************************Not Finish the command, stop it****************************"
+        print "ERROR : Find error for run command"
+        sys.exit(1)
+
+    try:
+        userInfo = json.loads(output)
+        keys = userInfo['keys']
+        accessKey = keys[0]['access_key']
+        secretKey = keys[0]['secret_key']
+    except Exception,e:
+        print "error get keys:"  + str(e)
+        exit(1)
+
+    cmd = "radosgw-admin zone modify --rgw-zone={} --access-key={} --secret={}".format(args.zone, accessKey, secretKey)
+    runCMD(cmd, args)
+
+    runCMD(PeriodUpdate, args)
+
+    outDict = {}
+    outDict['master_url'] = str(Endpoint)
+    outDict['access_key'] = str(accessKey)
+    outDict['secret_key'] = str(secretKey)
+
+    try:
+        with open(args.infile, "w") as f:
+            yaml.dump(outDict, f, indent=4, default_flow_style=False)
+    except IOError as err:
+        msg = "Write File Error:" + str(err)
+        print msg
+        exit(1)
+
+
+def slaveSite(args):
+    try:
+        with open(args.infile, "rt") as f:
+            text = f.read()
+    except IOError as err:
+        msg = "Read File Error:" + str(err)
+        print msg
+        exit(1)
+
+    masterData = yaml.load(text)
+
+    cmd = "radosgw-admin --cluster {} realm pull --url={} --access-key={} --secret={}".format(Cluster, \
+            masterData['master_url'], masterData['access_key'],  masterData['secret_key'])
+    runCMD(cmd, args)
+
+    cmd = "radosgw-admin --cluster {} realm default --rgw-realm={}".format(Cluster, args.realm)
+    runCMD(cmd, args)
+
+    cmd = "radosgw-admin --cluster {} zone create --rgw-zonegroup={} --rgw-zone={}  --access-key={} --secret={} --endpoints={}".format(Cluster, args.zonegroup, args.zone, masterData['access_key'],  masterData['secret_key'], masterData['master_url'])
+    runCMD(cmd, args)
+
+    if args.deldefault:
+        delDefault(args)
+
+    if not HasError:
+        outCephConf(args)
+
+def rgwMultiSite(args):
+    if not args.zone:
+        print "you must specify the zone parameter"
+        exit(1)
+
+    if not args.mode:
+        print "you must specify the mode parameter"
+        exit(1)
+
+    if args.dryrun:
+        args.verbose = True
+
+    checkIsMirror(args)
+
+    if args.mode == 'master':
+        masterSite(args)
+    else:
+        slaveSite(args)
+
+    setIsMirror(args)
+
+def main(argv):
+    print "example: ./rgwMultiSite --zone=cn-bj --mode master --deldefault  -v -d"
+    print "example: ./rgwMultiSite --zone=cn-nj --mode slave --deldefault -v -d"
+    print 
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument('-m', '--mode', help='Master or Slave', choices=['master', 'slave'])
+    parser.add_argument('--realm', default='joyostorage', help='realm Name')
+    parser.add_argument('--zonegroup', default='cn', help='zonegroup Name')
+    parser.add_argument('--zone', help='zone Name')
+    parser.add_argument("--deldefault", help="delete default zone and zonegroup, you must pay attention", action="store_true")
+    parser.add_argument("-i", "--infile", default="rgwMaster.yml", help="config input file for master info")
+    parser.add_argument("-d", "--dryrun", help="display dryrun message", action="store_true")
+    parser.add_argument("-v", "--verbose", help="display verbose message", action="store_true")
+    parser.add_argument("--ignore", help="ignore Fail, to try to continue", action="store_true")
+    parser.set_defaults(func=rgwMultiSite)
+
+    args = parser.parse_args()
+    args.func(args)
+
+if __name__ == "__main__":
+   main(sys.argv[1:])

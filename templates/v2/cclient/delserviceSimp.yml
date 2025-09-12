@@ -1,0 +1,41 @@
+---
+- name: "delete container service"
+  hosts: ['{{hosts_string}}']
+  vars:
+    ansible_python_interpreter: '{{pythonPath}}'
+  gather_facts: no
+  tasks:
+    - name: Delete container
+      community.docker.docker_container:
+        name: '{{cname}}'
+        state: absent
+
+    - name: delete cloudclient some file
+      file:
+        path: "{{ item }}"
+        state: absent
+      with_items:
+        - /usr/bin/hc
+        - /usr/bin/rbd
+        - /usr/bin/ceph
+        - /usr/bin/ceph-rbdnamer
+        - /usr/bin/rados
+        - /usr/lib64/python3.6/site-packages/cephfs.cpython-36m-x86_64-linux-gnu.so
+        - /usr/lib64/python3.6/site-packages/rados.cpython-36m-x86_64-linux-gnu.so
+        - /usr/lib64/python3.6/site-packages/rbd.cpython-36m-x86_64-linux-gnu.so
+        - /usr/lib64/python3.6/site-packages/rgw.cpython-36m-x86_64-linux-gnu.so
+        - /usr/lib/python3.6/site-packages/ceph_argparse.py
+        - /usr/lib/python3.6/site-packages/ceph_daemon.py
+        - /usr/lib/python3.6/site-packages/prettytable.py
+        - /usr/lib/python3.6/site-packages/ceph
+        - /usr/lib/python3.6/site-packages/__pycache__/ceph_argparse.cpython-36.pyc
+        - /usr/lib/python3.6/site-packages/__pycache__/ceph_daemon.cpython-36.pyc
+        - /usr/lib/python3.6/site-packages/__pycache__/prettytable.cpython-36.pyc
+        - /etc/ceph
+        - /usr/lib64/hciceph
+        - /etc/ld.so.conf.d/hciceph.conf
+        - /etc/yum.repos.d/hciceph.repo
+
+    - name: update ldconfig
+      command: /usr/sbin/ldconfig
+

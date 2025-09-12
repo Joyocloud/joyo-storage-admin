@@ -1,0 +1,8 @@
+---
+- name: "get hciceph osd id disk"
+  hosts: ['{{hosts_string}}']
+  gather_facts: no
+  tasks:
+    - name: osd_iddisk
+      script: /usr/bin/getinfo cname iddisk {{osd_disks}}
+      failed_when: False

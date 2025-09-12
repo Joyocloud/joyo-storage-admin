@@ -1,0 +1,8 @@
+---
+- name: "get hciceph osd real disk"
+  hosts: ['{{hosts_string}}']
+  gather_facts: no
+  tasks:
+    - name: osd_realdisk
+      script: /usr/bin/getinfo {{cname}} realdisk {{osd_disk}}
+      failed_when: False

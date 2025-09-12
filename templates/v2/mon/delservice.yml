@@ -1,0 +1,29 @@
+---
+- name: "delete container service"
+  hosts: ['{{hosts_string}}']
+  vars:
+    ansible_python_interpreter: '{{pythonPath}}'
+  gather_facts: no
+  tasks:
+    - name: Delete container
+      community.docker.docker_container:
+        name: '{{cname}}'
+        state: absent
+
+    - block:
+        - name: delete the config file and data
+          file:
+            path: /var/lib/hciceph/{{cluster}}/{{mvpath}}
+            state: absent
+
+        - name: delete the config2 file and data
+          file:
+            path: /var/lib/hciceph/{{cluster}}-addon/{{mvpath}}
+            state: absent
+
+        - name: delete login ceph-mon file
+          file:
+            path: /usr/bin/hm
+            state: absent
+      when: deldata == 'deldata'
+

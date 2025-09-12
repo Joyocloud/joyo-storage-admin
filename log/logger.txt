@@ -1,0 +1,287 @@
+07-26 09:58:00 hcisvc.py[663] INFO   : Stop container for hcitype ntpserver and hosts(cent71,cent74)
+07-26 09:58:06 hcisvc.py[663] INFO   : Stop container for hcitype ntpoutclient and hosts(cent71,cent74)
+07-26 09:58:58 hcisvc.py[663] INFO   : Stop container for hcitype ntpserver and hosts(cent71,cent74)
+07-26 09:59:03 hcisvc.py[663] INFO   : Stop container for hcitype ntpoutclient and hosts(cent71,cent74)
+07-26 10:00:09 hcisvc.py[663] INFO   : Stop container for hcitype ntpserver and hosts(cent71,cent74)
+07-26 10:00:15 hcisvc.py[663] INFO   : Stop container for hcitype ntpoutclient and hosts(cent71,cent74)
+07-26 10:00:52 hcisvc.py[663] INFO   : Stop container for hcitype ntpserver and hosts(cent71,cent74)
+07-26 10:00:56 hcisvc.py[663] INFO   : Stop container for hcitype ntpoutclient and hosts(cent71,cent74)
+07-26 10:02:22 hcisvc.py[663] INFO   : Stop container for hcitype ntpserver and hosts(cent71,cent74)
+07-26 10:02:27 hcisvc.py[663] INFO   : Stop container for hcitype ntpoutclient and hosts(cent71,cent74)
+07-26 10:04:37 hcisvc.py[663] INFO   : Stop container for hcitype ntpserver and hosts(cent71,cent74)
+07-26 10:04:42 hcisvc.py[663] INFO   : Stop container for hcitype ntpoutclient and hosts(cent71,cent74)
+07-26 10:04:45 hcisvc.py[601] INFO   : Start Hcitype(ntpserver) for Container in Host cent71,cent74 
+07-26 10:04:46 hcisvc.py[65 ] INFO   : Run NTP Server Container for type ntpserver in HOSTS(cent71,cent74)
+07-26 10:04:54 hcisvc.py[638] INFO   : Start is OK for Hcitype(ntpserver)  Container in Host cent71,cent74
+
+07-26 10:04:54 hcisvc.py[601] INFO   : Start Hcitype(ntpoutclient) for Container in Host cent71,cent74 
+07-26 10:04:54 hcisvc.py[65 ] INFO   : Run NTP Server Container for type ntpoutclient in HOSTS(cent71,cent74)
+07-26 10:07:57 hcisvc.py[663] INFO   : Stop container for hcitype ntpserver and hosts(cent71,cent74)
+07-26 10:08:03 hcisvc.py[663] INFO   : Stop container for hcitype ntpoutclient and hosts(cent71,cent74)
+07-26 10:08:06 hcisvc.py[601] INFO   : Start Hcitype(ntpserver) for Container in Host cent71,cent74 
+07-26 10:08:06 hcisvc.py[65 ] INFO   : Run NTP Server Container for type ntpserver in HOSTS(cent71,cent74)
+07-26 10:08:14 hcisvc.py[638] INFO   : Start is OK for Hcitype(ntpserver)  Container in Host cent71,cent74
+
+07-26 10:08:14 hcisvc.py[601] INFO   : Start Hcitype(ntpoutclient) for Container in Host cent71,cent74 
+07-26 10:08:14 hcisvc.py[65 ] INFO   : Run NTP Server Container for type ntpoutclient in HOSTS(cent71,cent74)
+07-26 10:08:21 hcisvc.py[638] INFO   : Start is OK for Hcitype(ntpoutclient)  Container in Host cent71,cent74
+
+07-26 10:09:16 hcisvc.py[773] INFO   : Delete Hcitype(ntpserver) for Container in Host cent71,cent74 
+07-26 10:09:19 hcisvc.py[20 ] ERROR  : Can't delete container for running state: ntpserver, cent71,cent74
+07-26 10:09:19 hcimodule.py[22 ] ERROR  : {'function': 'operation', 'message': "Can't delete the running service for hcitype(ntpserver) and hosts(cent71,cent74)", 'datakey': 'message', 'operation': u'rebuild/ntps', 'format': 1}
+07-26 10:09:29 hcisvc.py[773] INFO   : Delete Hcitype(ntpserver) for Container in Host cent71,cent74 
+07-26 10:09:39 hcisvc.py[800] INFO   : Delete Hcitype(ntpserver) for Container in Host cent71,cent74 : OK
+07-26 10:09:39 hcisvc.py[773] INFO   : Delete Hcitype(ntpoutclient) for Container in Host cent71,cent74 
+07-26 10:09:48 hcisvc.py[800] INFO   : Delete Hcitype(ntpoutclient) for Container in Host cent71,cent74 : OK
+07-26 10:09:48 hcisvc.py[601] INFO   : Start Hcitype(ntpserver) for Container in Host cent71,cent74 
+07-26 10:09:48 hcisvc.py[65 ] INFO   : Run NTP Server Container for type ntpserver in HOSTS(cent71,cent74)
+07-26 10:09:56 hcisvc.py[638] INFO   : Start is OK for Hcitype(ntpserver)  Container in Host cent71,cent74
+
+07-26 10:09:56 hcisvc.py[601] INFO   : Start Hcitype(ntpoutclient) for Container in Host cent71,cent74 
+07-26 10:09:56 hcisvc.py[65 ] INFO   : Run NTP Server Container for type ntpoutclient in HOSTS(cent71,cent74)
+07-26 10:10:03 hcisvc.py[638] INFO   : Start is OK for Hcitype(ntpoutclient)  Container in Host cent71,cent74
+
+hciosd.py[312] INFO   : Delete for osdrow: ['5001', 'osd', 'cent74', 'hciceph-osd-sdb', 'running', None, None, '1', 'good', '/dev/sdb', '/dev/sdc']
+hciosd.py[45 ] ERROR  : Can't delete osd container for running state: cent74
+hcimodule.py[22 ] ERROR  : {'function': '__zapdisk', 'message': "Can't delete the running osd for ['5001', 'osd', 'cent74', 'hciceph-osd-sdb', 'running', None, None, '1', 'good', '/dev/sdb', '/dev/sdc']", 'datakey': 'message', 'operation': 'rebuild/osdnum', 'format': 1}
+hciosd.py[312] INFO   : Delete for osdrow: ['5001', 'osd', 'cent74', 'hciceph-osd-sdb', 'running', None, None, '1', 'good', '/dev/sdb', '/dev/sdc']
+hciosd.py[286] INFO   : Stop for osdrow: ['5001', 'osd', 'cent74', 'hciceph-osd-sdb', 'running', None, None, '1', 'good', '/dev/sdb', '/dev/sdc']
+hciosd.py[308] INFO   : Stop Result is: ['5001', 'osd', 'cent74', 'hciceph-osd-sdb', 'exited', None, None, '1', 'unknown', '/dev/sdb', '/dev/sdc']
+hciosd.py[365] INFO   : Delete Result is : ['5001', 'osd', 'cent74', 'hciceph-osd-sdb', 'deleted', None, None, None, 'unknown', '/dev/sdb', '/dev/sdc']
+hciosd.py[511] WARNING: Can't find any osd value for this start_osdnum
+hcimodule.py[22 ] ERROR  : {'function': 'DBtoResultForm', 'message': 'Result is None', 'datakey': 'message', 'operation': 'rebuild/osdnum', 'format': 1}
+hcimodule.py[22 ] ERROR  : {'function': 'rebuldprocess', 'message': "rebuild operate doesn't support the osdnum command", 'datakey': 'message', 'format': 1}
+07-26 10:18:51 hcimodule.py[22 ] ERROR  : {'function': 'rebuldprocess', 'message': "rebuild operate doesn't support the osdnum command", 'datakey': 'message', 'format': 1}
+07-26 10:18:54 hcimodule.py[22 ] ERROR  : {'function': 'rebuldprocess', 'message': "rebuild operate doesn't support the osdnum command", 'datakey': 'message', 'format': 1}
+07-26 10:19:12 hciosd.py[312] INFO   : Delete for osdrow: ['5001', 'osd', 'cent74', 'hciceph-osd-sdb', 'deleted', None, None, None, 'unknown', '/dev/sdb', '/dev/sdc']
+07-26 10:19:18 hciosd.py[365] INFO   : Delete Result is : ['5001', 'osd', 'cent74', 'hciceph-osd-sdb', 'deleted', None, None, None, 'unknown', '/dev/sdb', '/dev/sdc']
+07-26 10:19:18 hciosd.py[244] INFO   : Start for osdrow: ['5001', 'osd', 'cent74', 'hciceph-osd-sdb', 'deleted', None, None, None, 'unknown', '/dev/sdb', '/dev/sdc']
+07-26 10:19:30 hciosd.py[545] INFO   : start to waiting OSD state ..............................
+07-26 10:19:36 hciosd.py[674] INFO   : Start osd ['5001', 'osd', 'cent74', 'hciceph-osd-sdb', 'running', None, None, '1', 'good', '/dev/sdb', '/dev/sdc'] is OK
+07-26 10:19:36 hciosd.py[576] INFO   : start osd is OK ..............................
+07-26 10:41:55 hciinit.py[124] INFO   : Read yaml file: /hciceph/data/config.yml
+07-26 10:41:55 hciinit.py[148] INFO   : Finish to Anlysis the Yaml Config File
+07-26 10:41:55 hciinit.py[103] INFO   : Read Config file /etc/hciceph/hcideploy.conf
+07-26 10:41:55 hciinit.py[121] INFO   : Finish to Anlysis the ini Config File
+07-26 10:41:55 hciinit.py[93 ] INFO   : Start to Initial sqlite DB
+07-26 10:41:55 hcisql.py[134] INFO   : Start to Initial sqlite DB
+07-26 10:41:55 hcisql.py[136] INFO   : Globaldata is writted to success
+07-26 10:41:55 hcisql.py[143] INFO   : hciceph data is writted to success
+07-26 10:41:55 hciinit.py[100] INFO   : Finish to Initial sqlite DB
+07-26 10:41:55 hciinit.py[151] INFO   : Start to Output ansible host file : /etc/ansible/hosts
+07-26 10:41:55 hciinit.py[171] INFO   : Output to ansible hosts file success
+07-26 10:41:55 hciinit.py[151] INFO   : Start to Output ansible host file : /etc/ansible/hosts
+07-26 10:41:55 hciinit.py[171] INFO   : Output to ansible hosts file success
+07-26 10:41:55 hciinit.py[61 ] INFO   : Output the auth info file to /hciceph/data/hcicephauth.in
+07-26 10:41:56 hciinit.py[238] INFO   : Start to dump db to  file : /hciceph/data/config.dump
+07-26 10:41:56 hciinit.py[254] INFO   : Finished to dump
+07-26 10:41:56 hcicheck.py[54 ] INFO   : Check Host cent71 for SSH Login no password
+07-26 10:41:56 hcicheck.py[54 ] INFO   : Check Host cent72 for SSH Login no password
+07-26 10:41:57 hcicheck.py[54 ] INFO   : Check Host cent73 for SSH Login no password
+07-26 10:41:57 hcicheck.py[54 ] INFO   : Check Host cent74 for SSH Login no password
+07-26 10:41:57 hcicheck.py[54 ] INFO   : Check Host cent75 for SSH Login no password
+07-26 10:41:57 hcicheck.py[165] INFO   : Check host network for all hosts
+07-26 10:41:57 hcicheck.py[81 ] INFO   : Check host netowrk for host(cent71,cent72,cent73,cent74,cent75)
+07-26 10:41:57 hcicheck.py[87 ] INFO   : The pulicnet is 192.168.200.0/24
+07-26 10:41:57 hcicheck.py[92 ] INFO   : The clusternet is 192.168.210.0/24
+07-26 10:42:04 hcicheck.py[114] INFO   : Host cent75 default ipv4 address (192.168.200.75) in public  net: OK
+07-26 10:42:04 hcicheck.py[128] INFO   : Host cent74 cluster ipv4 address (192.168.210.74) in cluster net: OK
+07-26 10:42:04 hcicheck.py[114] INFO   : Host cent74 default ipv4 address (192.168.200.74) in public  net: OK
+07-26 10:42:04 hcicheck.py[114] INFO   : Host cent71 default ipv4 address (192.168.200.71) in public  net: OK
+07-26 10:42:04 hcicheck.py[128] INFO   : Host cent73 cluster ipv4 address (192.168.210.73) in cluster net: OK
+07-26 10:42:04 hcicheck.py[114] INFO   : Host cent73 default ipv4 address (192.168.200.73) in public  net: OK
+07-26 10:42:04 hcicheck.py[128] INFO   : Host cent72 cluster ipv4 address (192.168.210.72) in cluster net: OK
+07-26 10:42:04 hcicheck.py[114] INFO   : Host cent72 default ipv4 address (192.168.200.72) in public  net: OK
+07-26 10:42:04 hcicheck.py[168] INFO   : Check host network is OK for all hosts
+
+07-26 10:42:04 hcicheck.py[222] INFO   : Check docker service for all hosts and add hciceph registry for docker
+07-26 10:42:04 hcicheck.py[186] INFO   : Check docker service for host(cent71,cent72,cent73,cent74,cent75) and add hciceph registry for docker
+07-26 10:42:04 hcicheck.py[197] INFO   : Check docker RPM package is installed
+07-26 10:42:06 hcicheck.py[203] INFO   : Check docker RPM package is installed : OK
+07-26 10:42:06 hcicheck.py[209] INFO   : Check private registory is added:netinst.hciceph.com:7000
+07-26 10:42:11 hcicheck.py[213] INFO   : Check private registory is added:netinst.hciceph.com:7000 : OK
+07-26 10:42:11 hcicheck.py[214] INFO   : Check docker service for hosts(cent71,cent72,cent73,cent74,cent75) and add hciceph registry for docker : OK
+07-26 10:42:11 hcicheck.py[226] INFO   : Check docker service is OK for all hosts
+
+07-26 10:43:19 hciinit.py[124] INFO   : Read yaml file: /hciceph/data/config.yml
+07-26 10:43:19 hciinit.py[148] INFO   : Finish to Anlysis the Yaml Config File
+07-26 10:43:19 hciinit.py[103] INFO   : Read Config file /etc/hciceph/hcideploy.conf
+07-26 10:43:19 hciinit.py[121] INFO   : Finish to Anlysis the ini Config File
+07-26 10:43:19 hciinit.py[93 ] INFO   : Start to Initial sqlite DB
+07-26 10:43:19 hcisql.py[134] INFO   : Start to Initial sqlite DB
+07-26 10:43:19 hcisql.py[136] INFO   : Globaldata is writted to success
+07-26 10:43:19 hcisql.py[143] INFO   : hciceph data is writted to success
+07-26 10:43:19 hciinit.py[100] INFO   : Finish to Initial sqlite DB
+07-26 10:43:20 hciinit.py[151] INFO   : Start to Output ansible host file : /etc/ansible/hosts
+07-26 10:43:20 hciinit.py[171] INFO   : Output to ansible hosts file success
+07-26 10:43:20 hciinit.py[151] INFO   : Start to Output ansible host file : /etc/ansible/hosts
+07-26 10:43:20 hciinit.py[171] INFO   : Output to ansible hosts file success
+07-26 10:43:20 hciinit.py[61 ] INFO   : Output the auth info file to /hciceph/data/hcicephauth.in
+07-26 10:43:20 hciinit.py[238] INFO   : Start to dump db to  file : /hciceph/data/config.dump
+07-26 10:43:20 hciinit.py[254] INFO   : Finished to dump
+07-26 10:43:20 hcicheck.py[54 ] INFO   : Check Host cent71 for SSH Login no password
+07-26 10:43:21 hcicheck.py[54 ] INFO   : Check Host cent72 for SSH Login no password
+07-26 10:43:21 hcicheck.py[54 ] INFO   : Check Host cent73 for SSH Login no password
+07-26 10:43:21 hcicheck.py[54 ] INFO   : Check Host cent74 for SSH Login no password
+07-26 10:43:21 hcicheck.py[54 ] INFO   : Check Host cent75 for SSH Login no password
+07-26 10:43:22 hcicheck.py[165] INFO   : Check host network for all hosts
+07-26 10:43:22 hcicheck.py[81 ] INFO   : Check host netowrk for host(cent71,cent72,cent73,cent74,cent75)
+07-26 10:43:22 hcicheck.py[87 ] INFO   : The pulicnet is 192.168.200.0/24
+07-26 10:43:22 hcicheck.py[92 ] INFO   : The clusternet is 192.168.210.0/24
+07-26 10:43:27 hcicheck.py[114] INFO   : Host cent75 default ipv4 address (192.168.200.75) in public  net: OK
+07-26 10:43:27 hcicheck.py[128] INFO   : Host cent74 cluster ipv4 address (192.168.210.74) in cluster net: OK
+07-26 10:43:27 hcicheck.py[114] INFO   : Host cent74 default ipv4 address (192.168.200.74) in public  net: OK
+07-26 10:43:27 hcicheck.py[114] INFO   : Host cent71 default ipv4 address (192.168.200.71) in public  net: OK
+07-26 10:43:27 hcicheck.py[128] INFO   : Host cent73 cluster ipv4 address (192.168.210.73) in cluster net: OK
+07-26 10:43:27 hcicheck.py[114] INFO   : Host cent73 default ipv4 address (192.168.200.73) in public  net: OK
+07-26 10:43:27 hcicheck.py[128] INFO   : Host cent72 cluster ipv4 address (192.168.210.72) in cluster net: OK
+07-26 10:43:27 hcicheck.py[114] INFO   : Host cent72 default ipv4 address (192.168.200.72) in public  net: OK
+07-26 10:43:27 hcicheck.py[168] INFO   : Check host network is OK for all hosts
+
+07-26 10:43:27 hcicheck.py[222] INFO   : Check docker service for all hosts and add hciceph registry for docker
+07-26 10:43:27 hcicheck.py[186] INFO   : Check docker service for host(cent71,cent72,cent73,cent74,cent75) and add hciceph registry for docker
+07-26 10:43:27 hcicheck.py[197] INFO   : Check docker RPM package is installed
+07-26 10:43:29 hcicheck.py[203] INFO   : Check docker RPM package is installed : OK
+07-26 10:43:29 hcicheck.py[209] INFO   : Check private registory is added:netinst.hciceph.com:7000
+07-26 10:43:34 hcicheck.py[213] INFO   : Check private registory is added:netinst.hciceph.com:7000 : OK
+07-26 10:43:34 hcicheck.py[214] INFO   : Check docker service for hosts(cent71,cent72,cent73,cent74,cent75) and add hciceph registry for docker : OK
+07-26 10:43:34 hcicheck.py[226] INFO   : Check docker service is OK for all hosts
+
+07-26 10:43:34 hcicheck.py[248] INFO   : Check ansbile docker-python for all hosts
+07-26 10:43:34 hcicheck.py[230] INFO   : Check pip and docker-py for hosts:(cent71,cent72,cent73,cent74,cent75)
+07-26 10:43:40 hcicheck.py[242] INFO   : Check pip and docker-py for hosts(cent71,cent72,cent73,cent74,cent75) : OK
+07-26 10:43:40 hcicheck.py[251] INFO   : Check ansbile docker-python is OK for all hosts
+
+07-26 10:44:35 hciinit.py[124] INFO   : Read yaml file: /hciceph/data/config.yml
+07-26 10:44:35 hciinit.py[148] INFO   : Finish to Anlysis the Yaml Config File
+07-26 10:44:35 hciinit.py[103] INFO   : Read Config file /etc/hciceph/hcideploy.conf
+07-26 10:44:35 hciinit.py[121] INFO   : Finish to Anlysis the ini Config File
+07-26 10:44:35 hciinit.py[93 ] INFO   : Start to Initial sqlite DB
+07-26 10:44:35 hcisql.py[134] INFO   : Start to Initial sqlite DB
+07-26 10:44:35 hcisql.py[136] INFO   : Globaldata is writted to success
+07-26 10:44:35 hcisql.py[143] INFO   : hciceph data is writted to success
+07-26 10:44:35 hciinit.py[100] INFO   : Finish to Initial sqlite DB
+07-26 10:44:35 hciinit.py[151] INFO   : Start to Output ansible host file : /etc/ansible/hosts
+07-26 10:44:35 hciinit.py[171] INFO   : Output to ansible hosts file success
+07-26 10:44:35 hciinit.py[151] INFO   : Start to Output ansible host file : /etc/ansible/hosts
+07-26 10:44:35 hciinit.py[171] INFO   : Output to ansible hosts file success
+07-26 10:44:36 hciinit.py[61 ] INFO   : Output the auth info file to /hciceph/data/hcicephauth.in
+07-26 10:44:36 hciinit.py[238] INFO   : Start to dump db to  file : /hciceph/data/config.dump
+07-26 10:44:36 hciinit.py[254] INFO   : Finished to dump
+07-26 10:44:36 hcicheck.py[54 ] INFO   : Check Host cent71 for SSH Login no password
+07-26 10:44:36 hcicheck.py[54 ] INFO   : Check Host cent72 for SSH Login no password
+07-26 10:44:36 hcicheck.py[54 ] INFO   : Check Host cent73 for SSH Login no password
+07-26 10:44:37 hcicheck.py[54 ] INFO   : Check Host cent74 for SSH Login no password
+07-26 10:44:37 hcicheck.py[54 ] INFO   : Check Host cent75 for SSH Login no password
+07-26 10:44:37 hcicheck.py[165] INFO   : Check host network for all hosts
+07-26 10:44:37 hcicheck.py[81 ] INFO   : Check host netowrk for host(cent71,cent72,cent73,cent74,cent75)
+07-26 10:44:37 hcicheck.py[87 ] INFO   : The pulicnet is 192.168.200.0/24
+07-26 10:44:37 hcicheck.py[92 ] INFO   : The clusternet is 192.168.210.0/24
+07-26 10:44:42 hcicheck.py[114] INFO   : Host cent75 default ipv4 address (192.168.200.75) in public  net: OK
+07-26 10:44:42 hcicheck.py[128] INFO   : Host cent74 cluster ipv4 address (192.168.210.74) in cluster net: OK
+07-26 10:44:42 hcicheck.py[114] INFO   : Host cent74 default ipv4 address (192.168.200.74) in public  net: OK
+07-26 10:44:42 hcicheck.py[114] INFO   : Host cent71 default ipv4 address (192.168.200.71) in public  net: OK
+07-26 10:44:42 hcicheck.py[128] INFO   : Host cent73 cluster ipv4 address (192.168.210.73) in cluster net: OK
+07-26 10:44:42 hcicheck.py[114] INFO   : Host cent73 default ipv4 address (192.168.200.73) in public  net: OK
+07-26 10:44:42 hcicheck.py[128] INFO   : Host cent72 cluster ipv4 address (192.168.210.72) in cluster net: OK
+07-26 10:44:42 hcicheck.py[114] INFO   : Host cent72 default ipv4 address (192.168.200.72) in public  net: OK
+07-26 10:44:42 hcicheck.py[168] INFO   : Check host network is OK for all hosts
+
+07-26 10:44:42 hcicheck.py[222] INFO   : Check docker service for all hosts and add hciceph registry for docker
+07-26 10:44:42 hcicheck.py[186] INFO   : Check docker service for host(cent71,cent72,cent73,cent74,cent75) and add hciceph registry for docker
+07-26 10:44:42 hcicheck.py[197] INFO   : Check docker RPM package is installed
+07-26 10:44:45 hcicheck.py[203] INFO   : Check docker RPM package is installed : OK
+07-26 10:44:45 hcicheck.py[209] INFO   : Check private registory is added:netinst.hciceph.com:7000
+07-26 10:44:49 hcicheck.py[213] INFO   : Check private registory is added:netinst.hciceph.com:7000 : OK
+07-26 10:44:49 hcicheck.py[214] INFO   : Check docker service for hosts(cent71,cent72,cent73,cent74,cent75) and add hciceph registry for docker : OK
+07-26 10:44:49 hcicheck.py[226] INFO   : Check docker service is OK for all hosts
+
+07-26 10:45:14 hciinit.py[124] INFO   : Read yaml file: /hciceph/data/config.yml
+07-26 10:45:14 hciinit.py[148] INFO   : Finish to Anlysis the Yaml Config File
+07-26 10:45:14 hciinit.py[103] INFO   : Read Config file /etc/hciceph/hcideploy.conf
+07-26 10:45:14 hciinit.py[121] INFO   : Finish to Anlysis the ini Config File
+07-26 10:45:14 hciinit.py[93 ] INFO   : Start to Initial sqlite DB
+07-26 10:45:14 hcisql.py[134] INFO   : Start to Initial sqlite DB
+07-26 10:45:14 hcisql.py[136] INFO   : Globaldata is writted to success
+07-26 10:45:14 hcisql.py[143] INFO   : hciceph data is writted to success
+07-26 10:45:14 hciinit.py[100] INFO   : Finish to Initial sqlite DB
+07-26 10:45:14 hciinit.py[151] INFO   : Start to Output ansible host file : /etc/ansible/hosts
+07-26 10:45:14 hciinit.py[171] INFO   : Output to ansible hosts file success
+07-26 10:45:14 hciinit.py[151] INFO   : Start to Output ansible host file : /etc/ansible/hosts
+07-26 10:45:14 hciinit.py[171] INFO   : Output to ansible hosts file success
+07-26 10:45:14 hciinit.py[61 ] INFO   : Output the auth info file to /hciceph/data/hcicephauth.in
+07-26 10:45:15 hciinit.py[238] INFO   : Start to dump db to  file : /hciceph/data/config.dump
+07-26 10:45:15 hciinit.py[254] INFO   : Finished to dump
+07-26 10:45:15 hcicheck.py[54 ] INFO   : Check Host cent71 for SSH Login no password
+07-26 10:45:15 hcicheck.py[54 ] INFO   : Check Host cent72 for SSH Login no password
+07-26 10:45:15 hcicheck.py[54 ] INFO   : Check Host cent73 for SSH Login no password
+07-26 10:45:16 hcicheck.py[54 ] INFO   : Check Host cent74 for SSH Login no password
+07-26 10:45:16 hcicheck.py[54 ] INFO   : Check Host cent75 for SSH Login no password
+07-26 10:45:16 hcicheck.py[165] INFO   : Check host network for all hosts
+07-26 10:45:16 hcicheck.py[81 ] INFO   : Check host netowrk for host(cent71,cent72,cent73,cent74,cent75)
+07-26 10:45:16 hcicheck.py[87 ] INFO   : The pulicnet is 192.168.200.0/24
+07-26 10:45:16 hcicheck.py[92 ] INFO   : The clusternet is 192.168.210.0/24
+07-26 10:45:20 hcicheck.py[114] INFO   : Host cent75 default ipv4 address (192.168.200.75) in public  net: OK
+07-26 10:45:20 hcicheck.py[128] INFO   : Host cent74 cluster ipv4 address (192.168.210.74) in cluster net: OK
+07-26 10:45:20 hcicheck.py[114] INFO   : Host cent74 default ipv4 address (192.168.200.74) in public  net: OK
+07-26 10:45:20 hcicheck.py[114] INFO   : Host cent71 default ipv4 address (192.168.200.71) in public  net: OK
+07-26 10:45:20 hcicheck.py[128] INFO   : Host cent73 cluster ipv4 address (192.168.210.73) in cluster net: OK
+07-26 10:45:20 hcicheck.py[114] INFO   : Host cent73 default ipv4 address (192.168.200.73) in public  net: OK
+07-26 10:45:20 hcicheck.py[128] INFO   : Host cent72 cluster ipv4 address (192.168.210.72) in cluster net: OK
+07-26 10:45:20 hcicheck.py[114] INFO   : Host cent72 default ipv4 address (192.168.200.72) in public  net: OK
+07-26 10:45:20 hcicheck.py[168] INFO   : Check host network is OK for all hosts
+
+07-26 10:45:32 hciinit.py[124] INFO   : Read yaml file: /hciceph/data/config.yml
+07-26 10:45:32 hciinit.py[148] INFO   : Finish to Anlysis the Yaml Config File
+07-26 10:45:32 hciinit.py[103] INFO   : Read Config file /etc/hciceph/hcideploy.conf
+07-26 10:45:32 hciinit.py[121] INFO   : Finish to Anlysis the ini Config File
+07-26 10:45:32 hciinit.py[93 ] INFO   : Start to Initial sqlite DB
+07-26 10:45:32 hcisql.py[134] INFO   : Start to Initial sqlite DB
+07-26 10:45:32 hcisql.py[136] INFO   : Globaldata is writted to success
+07-26 10:45:32 hcisql.py[143] INFO   : hciceph data is writted to success
+07-26 10:45:32 hciinit.py[100] INFO   : Finish to Initial sqlite DB
+07-26 10:45:32 hciinit.py[151] INFO   : Start to Output ansible host file : /etc/ansible/hosts
+07-26 10:45:32 hciinit.py[171] INFO   : Output to ansible hosts file success
+07-26 10:45:32 hciinit.py[151] INFO   : Start to Output ansible host file : /etc/ansible/hosts
+07-26 10:45:32 hciinit.py[171] INFO   : Output to ansible hosts file success
+07-26 10:45:32 hciinit.py[61 ] INFO   : Output the auth info file to /hciceph/data/hcicephauth.in
+07-26 10:45:32 hciinit.py[238] INFO   : Start to dump db to  file : /hciceph/data/config.dump
+07-26 10:45:32 hciinit.py[254] INFO   : Finished to dump
+07-26 10:45:32 hcicheck.py[54 ] INFO   : Check Host cent71 for SSH Login no password
+07-26 10:45:33 hcicheck.py[54 ] INFO   : Check Host cent72 for SSH Login no password
+07-26 10:45:33 hcicheck.py[54 ] INFO   : Check Host cent73 for SSH Login no password
+07-26 10:45:33 hcicheck.py[54 ] INFO   : Check Host cent74 for SSH Login no password
+07-26 10:45:33 hcicheck.py[54 ] INFO   : Check Host cent75 for SSH Login no password
+07-26 10:45:34 hcicheck.py[165] INFO   : Check host network for all hosts
+07-26 10:45:34 hcicheck.py[81 ] INFO   : Check host netowrk for host(cent71,cent72,cent73,cent74,cent75)
+07-26 10:45:34 hcicheck.py[87 ] INFO   : The pulicnet is 192.168.200.0/24
+07-26 10:45:34 hcicheck.py[92 ] INFO   : The clusternet is 192.168.210.0/24
+07-26 10:45:37 hcicheck.py[114] INFO   : Host cent75 default ipv4 address (192.168.200.75) in public  net: OK
+07-26 10:45:37 hcicheck.py[128] INFO   : Host cent74 cluster ipv4 address (192.168.210.74) in cluster net: OK
+07-26 10:45:37 hcicheck.py[114] INFO   : Host cent74 default ipv4 address (192.168.200.74) in public  net: OK
+07-26 10:45:37 hcicheck.py[114] INFO   : Host cent71 default ipv4 address (192.168.200.71) in public  net: OK
+07-26 10:45:37 hcicheck.py[128] INFO   : Host cent73 cluster ipv4 address (192.168.210.73) in cluster net: OK
+07-26 10:45:37 hcicheck.py[114] INFO   : Host cent73 default ipv4 address (192.168.200.73) in public  net: OK
+07-26 10:45:37 hcicheck.py[128] INFO   : Host cent72 cluster ipv4 address (192.168.210.72) in cluster net: OK
+07-26 10:45:37 hcicheck.py[114] INFO   : Host cent72 default ipv4 address (192.168.200.72) in public  net: OK
+07-26 10:45:37 hcicheck.py[168] INFO   : Check host network is OK for all hosts
+
+07-26 10:45:38 hcicheck.py[222] INFO   : Check docker service for all hosts and add hciceph registry for docker
+07-26 10:45:38 hcicheck.py[186] INFO   : Check docker service for host(cent71,cent72,cent73,cent74,cent75) and add hciceph registry for docker
+07-26 10:45:38 hcicheck.py[197] INFO   : Check docker RPM package is installed
+07-26 10:45:41 hcicheck.py[203] INFO   : Check docker RPM package is installed : OK
+07-26 10:45:41 hcicheck.py[209] INFO   : Check private registory is added:netinst.hciceph.com:7000
+07-26 10:45:45 hcicheck.py[213] INFO   : Check private registory is added:netinst.hciceph.com:7000 : OK
+07-26 10:45:45 hcicheck.py[214] INFO   : Check docker service for hosts(cent71,cent72,cent73,cent74,cent75) and add hciceph registry for docker : OK
+07-26 10:45:45 hcicheck.py[226] INFO   : Check docker service is OK for all hosts
+
+07-26 10:45:45 hcicheck.py[248] INFO   : Check ansbile docker-python for all hosts
+07-26 10:45:45 hcicheck.py[230] INFO   : Check pip and docker-py for hosts:(cent71,cent72,cent73,cent74,cent75)
+07-26 10:45:50 hcicheck.py[242] INFO   : Check pip and docker-py for hosts(cent71,cent72,cent73,cent74,cent75) : OK
+07-26 10:45:50 hcicheck.py[251] INFO   : Check ansbile docker-python is OK for all hosts
+
+07-26 10:45:50 hcicheck.py[379] INFO   : Check Docker Image for all hosts
+07-26 10:45:50 hcicheck.py[391] INFO   : Check docker image reginst.hciceph.com:7000/hciceph/ntpd:1.0.2 for hosts:['cent71,cent74', 'cent71,cent74', 'cent72,cent73,cent75']
+07-26 10:45:53 hcicheck.py[413] INFO   : Check docker image reginst.hciceph.com:7000/hciceph/ntpd:1.0.2 for hosts:cent71,cent74,cent71,cent74,cent72,cent73,cent75 : OK
+07-26 10:45:53 hcicheck.py[391] INFO   : Check docker image reginst.hciceph.com:7000/hciceph/etcd:1.0.9 for hosts:['cent71,cent72,cent73']
+07-26 10:45:53 hcimodule.py[22 ] ERROR  : {'function': 'prepareprocess', 'message': 'has some error, we stop to run', 'datakey': 'message', 'operation': u'prepare/checkimage', 'format': 1}

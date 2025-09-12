@@ -1,0 +1,7 @@
+*.pyc
+*.retry
+db/*
+hosts
+tools/build/*
+tools/dist/*
+

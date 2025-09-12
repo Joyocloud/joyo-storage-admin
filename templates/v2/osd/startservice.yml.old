@@ -1,0 +1,80 @@
+---
+- name: "start osd type"
+  hosts: ['{{hosts_string}}']
+  gather_facts: no
+  tasks:
+    - block:
+        - name: start osd type
+          docker_container:
+            name: '{{cname}}'
+            image: '{{image_name}}'
+            pid_mode: host
+            privileged: yes
+            network_mode: host
+            restart_policy: unless-stopped
+            #restart_policy: on-failure  # this will not support restart for host
+            #restart_retries: 5
+            log_driver: "json-file"
+            log_options:
+                max-size: "20m"
+                max-file: "5"           
+            env:
+                TZ: "Asia/Shanghai"
+                KV_TYPE: 'etcd'
+                ETCD_ENDPOINTS: '{{endpoints}}'
+                CLUSTER: '{{cluster}}'
+                OSD_DEVICE: '{{osd_disk}}'
+                OSD_FILESTORE: '{{osd_filestore}}'
+                OSD_JOURNAL: '{{osd_journal}}'
+                OSD_BLUESTORE: '{{osd_bluestore}}'
+                OSD_BLUESTORE_BLOCK_DB: '{{osd_bluedb}}'
+                OSD_BLUESTORE_BLOCK_WAL: '{{osd_bluewal}}'
+                CHECK_PORT: '{{checkport}}'
+                CHECK_PROTOCOL: '{{checkprotol}}'
+            volumes:
+                - /etc/localtime:/etc/localtime:ro
+                - /dev/:/dev/
+                - /sys/:/sys/
+                - /run/udev/:/run/udev/
+                - /run/lvm/:/run/lvm/
+                - /run/lock/lvm/:/run/lock/lvm/
+            command: osd
+            #command: osd_ceph_disk_activate
+      when: checklisten == 'check'
+
+    - block:
+        - name: start osd type
+          docker_container:
+            name: '{{cname}}'
+            image: '{{image_name}}'
+            pid_mode: host
+            privileged: yes
+            network_mode: host
+            restart_policy: unless-stopped
+            #restart_policy: on-failure
+            #restart_retries: 5
+            log_driver: "json-file"
+            log_options:
+                max-size: "20m"
+                max-file: "5"            
+            env:
+                TZ: "Asia/Shanghai"
+                KV_TYPE: 'etcd'
+                ETCD_ENDPOINTS: '{{endpoints}}'
+                CLUSTER: '{{cluster}}'
+                OSD_DEVICE: '{{osd_disk}}'
+                OSD_FILESTORE: '{{osd_filestore}}'
+                OSD_JOURNAL: '{{osd_journal}}'
+                OSD_BLUESTORE: '{{osd_bluestore}}'
+                OSD_BLUESTORE_BLOCK_DB: '{{osd_bluedb}}'
+                OSD_BLUESTORE_BLOCK_WAL: '{{osd_bluewal}}'
+            volumes:
+                - /dev/:/dev/
+                - /etc/localtime:/etc/localtime:ro
+                - /sys/:/sys/
+                - /run/udev/:/run/udev/
+                - /run/lvm/:/run/lvm/
+                - /run/lock/lvm/:/run/lock/lvm/
+            command: osd
+      when: checklisten == 'nocheck'
+

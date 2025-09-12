@@ -1,0 +1,19 @@
+---
+- name: "stop service"
+  hosts: ['{{hosts_string}}']
+  vars:
+    ansible_python_interpreter: '{{pythonPath}}'
+  gather_facts: no
+  tasks:
+    - name: Stop container
+      community.docker.docker_container:
+        name: '{{cname}}'
+        state: stopped
+      ignore_errors: True
+      failed_when: False
+      register: result
+
+    - block:
+        - fail: msg={{result.msg}}
+          when: '"Error creating container" not in result.msg'
+      when: result.msg is defined

@@ -1,0 +1,8 @@
+---
+- name: "check docker status"
+  hosts: ['{{hosts_string}}']
+  gather_facts: no
+  tasks:
+    - name: docker_status
+      script: /usr/bin/getinfo {{CNAME}} {{command}}
+      failed_when: False

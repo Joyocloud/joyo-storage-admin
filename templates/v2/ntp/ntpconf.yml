@@ -1,0 +1,34 @@
+- name: check ntp service for ntp.conf is exist
+  stat: path=/var/lib/hciceph/{{cluster}}-addon/{cname}}/ntp.conf
+  register: ntpconf
+
+- name: delete the ntp config file
+  file:
+    path: /var/lib/hciceph/{{cluster}}-addon/{{cname}}
+    state: absent
+  when: ntpconf.stat.exists and not ntpconf.stat.isreg
+
+- name: create directory for ntp.conf data
+  file:
+    path: /var/lib/hciceph/{{cluster}}-addon/{{cname}}/
+    state: directory
+
+- name: copy ntp service conf file
+  copy:
+    src: conf/{{hcitype}}/ntp.conf
+    dest: /var/lib/hciceph/{{cluster}}-addon/{{cname}}/ntp.conf
+  when: hcitype == 'ntpserver'
+
+- name: copy ntp outclient conf file
+  copy:
+    src: conf/{{hcitype}}/ntp.conf
+    dest: /var/lib/hciceph/{{cluster}}-addon/{{cname}}/ntp.conf
+  when: hcitype == 'ntpoutclient'
+
+- block:
+    - name: copy ntp client conf file
+      template:
+        src: conf/{{hcitype}}/ntp.conf
+        dest: /var/lib/hciceph/{{cluster}}-addon/{{cname}}/ntp.conf
+  when: hcitype == 'ntpclient'
+

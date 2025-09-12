@@ -1,0 +1,17 @@
+---
+- name: "save images to host"
+  hosts: ['{{hosts_string}}']
+  gather_facts: no
+  tasks:
+    - name: pull docker images
+      shell: docker pull {{image_name}}
+
+    - name: create save path
+      file:
+        path: "{{save_path}}"
+        state: directory
+        mode: '0755'
+
+    - name: save docker images to tar file
+      shell: docker save {{image_name}} -o {{save_path}}/{{save_name}}
+

@@ -1,0 +1,8 @@
+---
+- name: "get hciceph monitor status"
+  hosts: ['{{hosts_string}}']
+  gather_facts: no
+  tasks:
+    - name: mon_status
+      script: /usr/bin/getinfo {{CNAME}} {{command}}
+      failed_when: False

@@ -1,0 +1,738 @@
+********** At 20190612-10-24-33 Start Run Net test: hcitest net -t 10 **********
+Warning: Permanently added 'cent71,192.168.200.71' (ECDSA) to the list of known hosts.
+iperf3: error - unable to connect to server: Connection refused
+Test network bandwidth for cent71 and regdev.hciceph.com : 0
+Warning: Permanently added 'cent72,192.168.200.72' (ECDSA) to the list of known hosts.
+iperf3: error - unable to connect to server: Connection refused
+Test network bandwidth for cent72 and regdev.hciceph.com : 0
+Warning: Permanently added 'cent73,192.168.200.73' (ECDSA) to the list of known hosts.
+iperf3: error - unable to connect to server: Connection refused
+Test network bandwidth for cent73 and regdev.hciceph.com : 0
+iperf3: error - unable to connect to server: Connection refused
+Test network bandwidth for cent74 and regdev.hciceph.com : 0
+*********** At 20190612-10-24-44 End Run Net test: hcitest net -t 10 ***********
+
+
+********** At 20190612-10-25-57 Start Run Net test: hcitest net -t 10 **********
+iperf3: error - unable to connect to server: Connection refused
+Test network bandwidth for cent72 and regdev.hciceph.com : 0
+*********** At 20190612-10-25-59 End Run Net test: hcitest net -t 10 ***********
+
+
+********** At 20190612-10-31-03 Start Run Net test: hcitest net -t 10 **********
+iperf3: error - unable to connect to server: Connection refused
+Test network bandwidth for cent72 and regdev.hciceph.com : 0
+*********** At 20190612-10-32-46 End Run Net test: hcitest net -t 10 ***********
+
+
+********** At 20190612-10-38-19 Start Run Net test: hcitest net -t 10 **********
+********** At 20190612-10-38-48 Start Run Net test: hcitest net -t 10 **********
+Warning: Permanently added 'cent72,192.168.200.72' (ECDSA) to the list of known hosts.
+Connecting to host regdev.hciceph.com, port 5202
+[  4] local 192.168.200.72 port 60264 connected to 192.168.200.6 port 5202
+[ ID] Interval           Transfer     Bandwidth       Retr  Cwnd
+[  4]   0.00-1.00   sec   312 MBytes  2.62 Gbits/sec    0   2.83 MBytes       
+[  4]   1.00-2.00   sec   339 MBytes  2.84 Gbits/sec    0   2.98 MBytes       
+[  4]   2.00-3.00   sec   340 MBytes  2.85 Gbits/sec    0   2.98 MBytes       
+[  4]   3.00-4.00   sec   341 MBytes  2.86 Gbits/sec    0   2.98 MBytes       
+[  4]   4.00-5.00   sec   348 MBytes  2.91 Gbits/sec    0   2.98 MBytes       
+[  4]   5.00-6.00   sec   340 MBytes  2.85 Gbits/sec    0   2.98 MBytes       
+[  4]   6.00-7.00   sec   350 MBytes  2.94 Gbits/sec    0   2.98 MBytes       
+[  4]   7.00-8.00   sec   350 MBytes  2.94 Gbits/sec    0   2.98 MBytes       
+[  4]   8.00-9.00   sec   340 MBytes  2.85 Gbits/sec    0   2.98 MBytes       
+[  4]   9.00-10.00  sec   342 MBytes  2.87 Gbits/sec    0   2.98 MBytes       
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bandwidth       Retr
+[  4]   0.00-10.00  sec  3.32 GBytes  2.85 Gbits/sec    0             sender
+[  4]   0.00-10.00  sec  3.32 GBytes  2.85 Gbits/sec                  receiver
+
+iperf Done.
+Test network bandwidth for cent72 and regdev.hciceph.com : 2.85 Gbits/sec
+*********** At 20190612-10-39-00 End Run Net test: hcitest net -t 10 ***********
+
+
+********** At 20200610-09-59-59 Start Run Net test: hcitest net -t 10 **********
+Unable to find image 'reginst.hciceph.com:7500/joyocloud/base:4.4.4' locally
+Trying to pull repository reginst.hciceph.com:7500/joyocloud/base ... 
+4.4.4: Pulling from reginst.hciceph.com:7500/joyocloud/base
+8ba884070f61: Already exists
+25dc1ab4da7c: Already exists
+88fc71c37742: Already exists
+e8e23f512440: Already exists
+d8310ccf3b7b: Already exists
+5bae59f0adcb: Already exists
+Digest: sha256:815a950db85decf885dd05cc64f98a232952640f2289a702f09a235128a0e922
+Status: Downloaded newer image for reginst.hciceph.com:7500/joyocloud/base:4.4.4
+
+Test network bandwidth for cent75 and regdev.hciceph.com : 0
+
+Test network bandwidth for cent76 and regdev.hciceph.com : 0
+Unable to find image 'reginst.hciceph.com:7500/joyocloud/base:4.4.4' locally
+Trying to pull repository reginst.hciceph.com:7500/joyocloud/base ... 
+4.4.4: Pulling from reginst.hciceph.com:7500/joyocloud/base
+8ba884070f61: Already exists
+25dc1ab4da7c: Already exists
+88fc71c37742: Already exists
+e8e23f512440: Already exists
+d8310ccf3b7b: Already exists
+5bae59f0adcb: Already exists
+Digest: sha256:815a950db85decf885dd05cc64f98a232952640f2289a702f09a235128a0e922
+Status: Downloaded newer image for reginst.hciceph.com:7500/joyocloud/base:4.4.4
+
+Test network bandwidth for cent77 and regdev.hciceph.com : 0
+*********** At 20200610-10-00-06 End Run Net test: hcitest net -t 10 ***********
+
+
+********** At 20200610-10-01-35 Start Run Net test: hcitest net -t 10 **********
+
+Test network bandwidth for cent75 and regdev.hciceph.com : 0
+
+Test network bandwidth for cent76 and regdev.hciceph.com : 0
+
+Test network bandwidth for cent77 and regdev.hciceph.com : 0
+*********** At 20200610-10-01-40 End Run Net test: hcitest net -t 10 ***********
+
+
+********** At 20200610-10-19-05 Start Run Net test: hcitest net -t 10 **********
+
+Test network bandwidth for cent75 and regdev.hciceph.com : 0
+
+Test network bandwidth for cent76 and regdev.hciceph.com : 0
+
+Test network bandwidth for cent77 and regdev.hciceph.com : 0
+*********** At 20200610-10-19-10 End Run Net test: hcitest net -t 10 ***********
+
+
+********** At 20200610-15-23-49 Start Run dd test: hcitest dd sread bs=4k count=100000 **********
+in cent75 Run : dd if=/dev/sdb of=/dev/null bs=4k count=100000 iflag=direct 
+in cent75 Run : dd if=/dev/sdc of=/dev/null bs=4k count=100000 iflag=direct 
+in cent75 Run : dd if=/dev/sdd of=/dev/null bs=4k count=100000 iflag=direct 
+********** At 20200610-15-25-30 Start Run dd test: hcitest dd sread bs=4k count=100000 **********
+*********** At 20200610-15-25-30 End Run dd test: hcitest dd sread bs=4k count=100000 ***********
+
+
+********** At 20200610-15-25-44 Start Run dd test: hcitest dd sread bs=4k count=100000 **********
+in cent75 Run : dd if=/dev/sdb of=/dev/null bs=4k count=100000 iflag=direct 
+in cent75 Run : dd if=/dev/sdc of=/dev/null bs=4k count=100000 iflag=direct 
+in cent75 Run : dd if=/dev/sdd of=/dev/null bs=4k count=100000 iflag=direct 
+in cent76 Run : dd if=/dev/sdb of=/dev/null bs=4k count=100000 iflag=direct 
+in cent76 Run : dd if=/dev/sdc of=/dev/null bs=4k count=100000 iflag=direct 
+in cent76 Run : dd if=/dev/sdd of=/dev/null bs=4k count=100000 iflag=direct 
+in cent77 Run : dd if=/dev/sdb of=/dev/null bs=4k count=100000 iflag=direct 
+in cent77 Run : dd if=/dev/sdc of=/dev/null bs=4k count=100000 iflag=direct 
+in cent77 Run : dd if=/dev/sdd of=/dev/null bs=4k count=100000 iflag=direct 
+*********** At 20200610-15-28-38 End Run dd test: hcitest dd sread bs=4k count=100000 ***********
+
+
+********** At 20200610-15-31-14 Start Run dd test: hcitest dd lread bs=4M count=1000 **********
+in cent75 Run : dd if=/dev/sdb of=/dev/null bs=4M count=1000 iflag=direct 
+in cent75 Run : dd if=/dev/sdc of=/dev/null bs=4M count=1000 iflag=direct 
+in cent75 Run : dd if=/dev/sdd of=/dev/null bs=4M count=1000 iflag=direct 
+in cent76 Run : dd if=/dev/sdb of=/dev/null bs=4M count=1000 iflag=direct 
+in cent76 Run : dd if=/dev/sdc of=/dev/null bs=4M count=1000 iflag=direct 
+in cent76 Run : dd if=/dev/sdd of=/dev/null bs=4M count=1000 iflag=direct 
+in cent77 Run : dd if=/dev/sdb of=/dev/null bs=4M count=1000 iflag=direct 
+in cent77 Run : dd if=/dev/sdc of=/dev/null bs=4M count=1000 iflag=direct 
+in cent77 Run : dd if=/dev/sdd of=/dev/null bs=4M count=1000 iflag=direct 
+*********** At 20200610-15-31-47 End Run dd test: hcitest dd lread bs=4M count=1000 ***********
+
+
+********** At 20200610-15-32-24 Start Run fio test: hcitest fio sread bs=4k runtime=20 iodepth=4 jobs=16 **********
+
+ in cent75 Run : fio -filename=/dev/sdb -ioengine=libaio -bs=4k -iodepth=4 -runtime=20 -direct=1 -rw=randread -name=randread -numjobs=16 -group_reporting -randrepeat=0 -refill_buffers 2>/dev/null
+	osdid=5001 host=cent75 disk=/dev/sdb fio sread: 
+randread: (g=0): rw=randread, bs=(R) 4096B-4096B, (W) 4096B-4096B, (T) 4096B-4096B, ioengine=libaio, iodepth=4
+...
+fio-3.7
+Starting 16 processes
+
+randread: (groupid=0, jobs=16): err= 0: pid=7: Wed Jun 10 07:32:55 2020
+   read: IOPS=4188, BW=16.4MiB/s (17.2MB/s)(328MiB/20015msec)
+    slat (nsec): min=1922, max=286762k, avg=37751.85, stdev=1544941.47
+    clat (usec): min=26, max=183993, avg=15179.83, stdev=8409.82
+     lat (usec): min=223, max=287370, avg=15218.23, stdev=8525.77
+    clat percentiles (msec):
+     |  1.00th=[    4],  5.00th=[    7], 10.00th=[    9], 20.00th=[   10],
+     | 30.00th=[   12], 40.00th=[   13], 50.00th=[   14], 60.00th=[   16],
+     | 70.00th=[   17], 80.00th=[   20], 90.00th=[   23], 95.00th=[   29],
+     | 99.00th=[   48], 99.50th=[   59], 99.90th=[   93], 99.95th=[  108],
+     | 99.99th=[  144]
+   bw (  KiB/s): min=   95, max= 2000, per=6.21%, avg=1040.87, stdev=213.59, samples=632
+   iops        : min=   23, max=  500, avg=260.04, stdev=53.47, samples=632
+  lat (usec)   : 50=0.01%, 250=0.04%, 500=0.03%, 750=0.01%, 1000=0.01%
+  lat (msec)   : 2=0.17%, 4=0.80%, 10=20.88%, 20=61.66%, 50=15.52%
+  lat (msec)   : 100=0.81%, 250=0.07%
+  cpu          : usr=0.20%, sys=1.09%, ctx=67908, majf=0, minf=241
+  IO depths    : 1=0.1%, 2=0.1%, 4=99.9%, 8=0.0%, 16=0.0%, 32=0.0%, >=64=0.0%
+     submit    : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     complete  : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     issued rwts: total=83842,0,0,0 short=0,0,0,0 dropped=0,0,0,0
+     latency   : target=0, window=0, percentile=100.00%, depth=4
+
+Run status group 0 (all jobs):
+   READ: bw=16.4MiB/s (17.2MB/s), 16.4MiB/s-16.4MiB/s (17.2MB/s-17.2MB/s), io=328MiB (343MB), run=20015-20015msec
+
+Disk stats (read/write):
+  sdb: ios=83258/0, merge=0/0, ticks=1147859/0, in_queue=1151413, util=96.83%
+
+
+
+ in cent75 Run : fio -filename=/dev/sdc -ioengine=libaio -bs=4k -iodepth=4 -runtime=20 -direct=1 -rw=randread -name=randread -numjobs=16 -group_reporting -randrepeat=0 -refill_buffers 2>/dev/null
+	osdid=5002 host=cent75 disk=/dev/sdc fio sread: 
+randread: (g=0): rw=randread, bs=(R) 4096B-4096B, (W) 4096B-4096B, (T) 4096B-4096B, ioengine=libaio, iodepth=4
+...
+fio-3.7
+Starting 16 processes
+
+randread: (groupid=0, jobs=16): err= 0: pid=7: Wed Jun 10 07:33:18 2020
+   read: IOPS=3792, BW=14.8MiB/s (15.5MB/s)(297MiB/20057msec)
+    slat (nsec): min=1854, max=87627k, avg=47801.83, stdev=864718.02
+    clat (usec): min=14, max=289361, avg=16772.60, stdev=10252.55
+     lat (usec): min=207, max=289378, avg=16821.04, stdev=10263.88
+    clat percentiles (msec):
+     |  1.00th=[    3],  5.00th=[    7], 10.00th=[    9], 20.00th=[   11],
+     | 30.00th=[   13], 40.00th=[   14], 50.00th=[   15], 60.00th=[   17],
+     | 70.00th=[   19], 80.00th=[   21], 90.00th=[   26], 95.00th=[   32],
+     | 99.00th=[   60], 99.50th=[   75], 99.90th=[  106], 99.95th=[  117],
+     | 99.99th=[  171]
+   bw (  KiB/s): min=  152, max= 1272, per=6.22%, avg=944.18, stdev=188.37, samples=639
+   iops        : min=   38, max=  318, avg=235.77, stdev=47.11, samples=639
+  lat (usec)   : 20=0.01%, 50=0.01%, 100=0.01%, 250=0.12%, 500=0.13%
+  lat (usec)   : 750=0.01%, 1000=0.01%
+  lat (msec)   : 2=0.21%, 4=2.06%, 10=14.02%, 20=60.48%, 50=21.43%
+  lat (msec)   : 100=1.38%, 250=0.15%, 500=0.01%
+  cpu          : usr=0.17%, sys=1.02%, ctx=44127, majf=3, minf=373
+  IO depths    : 1=0.1%, 2=0.1%, 4=99.9%, 8=0.0%, 16=0.0%, 32=0.0%, >=64=0.0%
+     submit    : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     complete  : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     issued rwts: total=76061,0,0,0 short=0,0,0,0 dropped=0,0,0,0
+     latency   : target=0, window=0, percentile=100.00%, depth=4
+
+Run status group 0 (all jobs):
+   READ: bw=14.8MiB/s (15.5MB/s), 14.8MiB/s-14.8MiB/s (15.5MB/s-15.5MB/s), io=297MiB (312MB), run=20057-20057msec
+
+Disk stats (read/write):
+  sdc: ios=75291/0, merge=0/0, ticks=962240/0, in_queue=967825, util=95.33%
+
+
+
+ in cent75 Run : fio -filename=/dev/sdd -ioengine=libaio -bs=4k -iodepth=4 -runtime=20 -direct=1 -rw=randread -name=randread -numjobs=16 -group_reporting -randrepeat=0 -refill_buffers 2>/dev/null
+	osdid=5003 host=cent75 disk=/dev/sdd fio sread: 
+randread: (g=0): rw=randread, bs=(R) 4096B-4096B, (W) 4096B-4096B, (T) 4096B-4096B, ioengine=libaio, iodepth=4
+...
+fio-3.7
+Starting 16 processes
+
+randread: (groupid=0, jobs=16): err= 0: pid=7: Wed Jun 10 07:33:41 2020
+   read: IOPS=10.4k, BW=40.4MiB/s (42.4MB/s)(810MiB/20026msec)
+    slat (usec): min=2, max=315845, avg=1394.77, stdev=11214.51
+    clat (usec): min=3, max=316013, avg=4770.63, stdev=19973.02
+     lat (usec): min=98, max=316088, avg=6168.48, stdev=22666.64
+    clat percentiles (usec):
+     |  1.00th=[   143],  5.00th=[   151], 10.00th=[   157], 20.00th=[   169],
+     | 30.00th=[   184], 40.00th=[   200], 50.00th=[   212], 60.00th=[   227],
+     | 70.00th=[   245], 80.00th=[   277], 90.00th=[   388], 95.00th=[ 40633],
+     | 99.00th=[103285], 99.50th=[125305], 99.90th=[191890], 99.95th=[217056],
+     | 99.99th=[278922]
+   bw (  KiB/s): min=  464, max= 4801, per=6.22%, avg=2574.82, stdev=724.94, samples=640
+   iops        : min=  116, max= 1200, avg=643.40, stdev=181.24, samples=640
+  lat (usec)   : 4=0.01%, 10=0.01%, 20=0.01%, 50=0.03%, 100=0.02%
+  lat (usec)   : 250=72.05%, 500=19.73%, 750=0.85%, 1000=0.21%
+  lat (msec)   : 2=0.18%, 4=0.11%, 10=0.34%, 20=0.39%, 50=1.79%
+  lat (msec)   : 100=3.13%, 250=1.14%, 500=0.02%
+  cpu          : usr=0.05%, sys=4.86%, ctx=4779, majf=2, minf=346
+  IO depths    : 1=0.1%, 2=0.1%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, >=64=0.0%
+     submit    : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     complete  : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     issued rwts: total=207371,0,0,0 short=0,0,0,0 dropped=0,0,0,0
+     latency   : target=0, window=0, percentile=100.00%, depth=4
+
+Run status group 0 (all jobs):
+   READ: bw=40.4MiB/s (42.4MB/s), 40.4MiB/s-40.4MiB/s (42.4MB/s-42.4MB/s), io=810MiB (849MB), run=20026-20026msec
+
+Disk stats (read/write):
+  sdd: ios=205328/0, merge=0/0, ticks=25134/0, in_queue=28859, util=81.95%
+
+
+
+ in cent76 Run : fio -filename=/dev/sdb -ioengine=libaio -bs=4k -iodepth=4 -runtime=20 -direct=1 -rw=randread -name=randread -numjobs=16 -group_reporting -randrepeat=0 -refill_buffers 2>/dev/null
+	osdid=5004 host=cent76 disk=/dev/sdb fio sread: 
+randread: (g=0): rw=randread, bs=(R) 4096B-4096B, (W) 4096B-4096B, (T) 4096B-4096B, ioengine=libaio, iodepth=4
+...
+fio-3.7
+Starting 16 processes
+
+randread: (groupid=0, jobs=16): err= 0: pid=7: Wed Jun 10 07:34:08 2020
+   read: IOPS=4717, BW=18.4MiB/s (19.3MB/s)(369MiB/20016msec)
+    slat (nsec): min=1755, max=22285k, avg=17575.05, stdev=105584.33
+    clat (usec): min=1028, max=171831, avg=13529.76, stdev=8395.16
+     lat (usec): min=1109, max=172043, avg=13547.78, stdev=8398.15
+    clat percentiles (msec):
+     |  1.00th=[    6],  5.00th=[    7], 10.00th=[    8], 20.00th=[    9],
+     | 30.00th=[   10], 40.00th=[   11], 50.00th=[   13], 60.00th=[   14],
+     | 70.00th=[   15], 80.00th=[   17], 90.00th=[   20], 95.00th=[   24],
+     | 99.00th=[   45], 99.50th=[   58], 99.90th=[  108], 99.95th=[  157],
+     | 99.99th=[  163]
+   bw (  KiB/s): min=  168, max= 1480, per=6.24%, avg=1176.92, stdev=199.08, samples=633
+   iops        : min=   42, max=  370, avg=294.11, stdev=49.81, samples=633
+  lat (msec)   : 2=0.02%, 4=0.18%, 10=30.87%, 20=60.06%, 50=8.17%
+  lat (msec)   : 100=0.58%, 250=0.12%
+  cpu          : usr=0.26%, sys=1.18%, ctx=83835, majf=0, minf=248
+  IO depths    : 1=0.1%, 2=0.1%, 4=99.9%, 8=0.0%, 16=0.0%, 32=0.0%, >=64=0.0%
+     submit    : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     complete  : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     issued rwts: total=94431,0,0,0 short=0,0,0,0 dropped=0,0,0,0
+     latency   : target=0, window=0, percentile=100.00%, depth=4
+
+Run status group 0 (all jobs):
+   READ: bw=18.4MiB/s (19.3MB/s), 18.4MiB/s-18.4MiB/s (19.3MB/s-19.3MB/s), io=369MiB (387MB), run=20016-20016msec
+
+Disk stats (read/write):
+  sdb: ios=93676/0, merge=2/0, ticks=1225221/0, in_queue=1227993, util=98.74%
+
+
+
+ in cent76 Run : fio -filename=/dev/sdc -ioengine=libaio -bs=4k -iodepth=4 -runtime=20 -direct=1 -rw=randread -name=randread -numjobs=16 -group_reporting -randrepeat=0 -refill_buffers 2>/dev/null
+	osdid=5005 host=cent76 disk=/dev/sdc fio sread: 
+randread: (g=0): rw=randread, bs=(R) 4096B-4096B, (W) 4096B-4096B, (T) 4096B-4096B, ioengine=libaio, iodepth=4
+...
+fio-3.7
+Starting 16 processes
+
+randread: (groupid=0, jobs=16): err= 0: pid=7: Wed Jun 10 07:34:33 2020
+   read: IOPS=4672, BW=18.2MiB/s (19.1MB/s)(365MiB/20011msec)
+    slat (nsec): min=1681, max=8325.5k, avg=16675.15, stdev=58550.15
+    clat (usec): min=195, max=294178, avg=13662.28, stdev=10535.95
+     lat (usec): min=267, max=294197, avg=13679.40, stdev=10537.52
+    clat percentiles (msec):
+     |  1.00th=[    5],  5.00th=[    7], 10.00th=[    8], 20.00th=[    9],
+     | 30.00th=[   10], 40.00th=[   11], 50.00th=[   12], 60.00th=[   13],
+     | 70.00th=[   15], 80.00th=[   17], 90.00th=[   20], 95.00th=[   25],
+     | 99.00th=[   59], 99.50th=[   77], 99.90th=[  144], 99.95th=[  157],
+     | 99.99th=[  180]
+   bw (  KiB/s): min=  136, max= 1688, per=6.20%, avg=1157.83, stdev=258.82, samples=630
+   iops        : min=   34, max=  422, avg=289.34, stdev=64.75, samples=630
+  lat (usec)   : 250=0.01%, 500=0.01%, 750=0.01%, 1000=0.01%
+  lat (msec)   : 2=0.02%, 4=0.28%, 10=34.38%, 20=56.01%, 50=7.67%
+  lat (msec)   : 100=1.31%, 250=0.30%, 500=0.01%
+  cpu          : usr=0.26%, sys=1.12%, ctx=82163, majf=0, minf=218
+  IO depths    : 1=0.1%, 2=0.1%, 4=99.9%, 8=0.0%, 16=0.0%, 32=0.0%, >=64=0.0%
+     submit    : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     complete  : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     issued rwts: total=93495,0,0,0 short=0,0,0,0 dropped=0,0,0,0
+     latency   : target=0, window=0, percentile=100.00%, depth=4
+
+Run status group 0 (all jobs):
+   READ: bw=18.2MiB/s (19.1MB/s), 18.2MiB/s-18.2MiB/s (19.1MB/s-19.1MB/s), io=365MiB (383MB), run=20011-20011msec
+
+Disk stats (read/write):
+  sdc: ios=92820/233, merge=0/28, ticks=1224901/3141, in_queue=1230607, util=98.93%
+
+
+
+ in cent76 Run : fio -filename=/dev/sdd -ioengine=libaio -bs=4k -iodepth=4 -runtime=20 -direct=1 -rw=randread -name=randread -numjobs=16 -group_reporting -randrepeat=0 -refill_buffers 2>/dev/null
+	osdid=5006 host=cent76 disk=/dev/sdd fio sread: 
+randread: (g=0): rw=randread, bs=(R) 4096B-4096B, (W) 4096B-4096B, (T) 4096B-4096B, ioengine=libaio, iodepth=4
+...
+fio-3.7
+Starting 16 processes
+
+randread: (groupid=0, jobs=16): err= 0: pid=7: Wed Jun 10 07:34:56 2020
+   read: IOPS=12.3k, BW=47.0MiB/s (50.3MB/s)(962MiB/20050msec)
+    slat (nsec): min=1858, max=243882k, avg=1021763.76, stdev=9416945.63
+    clat (nsec): min=1657, max=244460k, avg=4162143.99, stdev=18085879.49
+     lat (usec): min=67, max=244700, avg=5186.56, stdev=20216.53
+    clat percentiles (usec):
+     |  1.00th=[   133],  5.00th=[   147], 10.00th=[   153], 20.00th=[   165],
+     | 30.00th=[   180], 40.00th=[   194], 50.00th=[   208], 60.00th=[   223],
+     | 70.00th=[   241], 80.00th=[   273], 90.00th=[   367], 95.00th=[ 27919],
+     | 99.00th=[ 98042], 99.50th=[115868], 99.90th=[173016], 99.95th=[181404],
+     | 99.99th=[193987]
+   bw (  KiB/s): min= 1101, max= 5023, per=6.19%, avg=3042.66, stdev=606.18, samples=636
+   iops        : min=  275, max= 1255, avg=760.34, stdev=151.56, samples=636
+  lat (usec)   : 2=0.01%, 4=0.01%, 10=0.01%, 20=0.02%, 50=0.03%
+  lat (usec)   : 100=0.04%, 250=73.78%, 500=18.54%, 750=0.80%, 1000=0.20%
+  lat (msec)   : 2=0.15%, 4=0.12%, 10=0.48%, 20=0.47%, 50=1.64%
+  lat (msec)   : 100=2.81%, 250=0.91%
+  cpu          : usr=0.06%, sys=5.56%, ctx=4987, majf=0, minf=248
+  IO depths    : 1=0.1%, 2=0.1%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, >=64=0.0%
+     submit    : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     complete  : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     issued rwts: total=246374,0,0,0 short=0,0,0,0 dropped=0,0,0,0
+     latency   : target=0, window=0, percentile=100.00%, depth=4
+
+Run status group 0 (all jobs):
+   READ: bw=47.0MiB/s (50.3MB/s), 47.0MiB/s-47.0MiB/s (50.3MB/s-50.3MB/s), io=962MiB (1009MB), run=20050-20050msec
+
+Disk stats (read/write):
+  sdd: ios=243547/0, merge=0/0, ticks=56317/0, in_queue=60194, util=93.34%
+
+
+
+ in cent77 Run : fio -filename=/dev/sdb -ioengine=libaio -bs=4k -iodepth=4 -runtime=20 -direct=1 -rw=randread -name=randread -numjobs=16 -group_reporting -randrepeat=0 -refill_buffers 2>/dev/null
+	osdid=5007 host=cent77 disk=/dev/sdb fio sread: 
+randread: (g=0): rw=randread, bs=(R) 4096B-4096B, (W) 4096B-4096B, (T) 4096B-4096B, ioengine=libaio, iodepth=4
+...
+fio-3.7
+Starting 16 processes
+
+randread: (groupid=0, jobs=16): err= 0: pid=7: Wed Jun 10 07:35:23 2020
+   read: IOPS=4377, BW=17.1MiB/s (17.9MB/s)(342MiB/20012msec)
+    slat (nsec): min=1944, max=85006k, avg=17449.20, stdev=293865.60
+    clat (usec): min=26, max=701906, avg=14584.78, stdev=19517.21
+     lat (usec): min=523, max=701922, avg=14602.69, stdev=19519.26
+    clat percentiles (msec):
+     |  1.00th=[    6],  5.00th=[    7], 10.00th=[    8], 20.00th=[    9],
+     | 30.00th=[   10], 40.00th=[   11], 50.00th=[   12], 60.00th=[   14],
+     | 70.00th=[   15], 80.00th=[   17], 90.00th=[   21], 95.00th=[   27],
+     | 99.00th=[   66], 99.50th=[   84], 99.90th=[  169], 99.95th=[  600],
+     | 99.99th=[  684]
+   bw (  KiB/s): min=   16, max= 1632, per=6.23%, avg=1090.17, stdev=305.03, samples=632
+   iops        : min=    4, max=  408, avg=272.42, stdev=76.31, samples=632
+  lat (usec)   : 50=0.01%, 500=0.01%
+  lat (msec)   : 2=0.01%, 4=0.14%, 10=31.78%, 20=57.64%, 50=8.52%
+  lat (msec)   : 100=1.65%, 250=0.18%, 500=0.03%, 750=0.06%
+  cpu          : usr=0.22%, sys=1.10%, ctx=78917, majf=0, minf=221
+  IO depths    : 1=0.1%, 2=0.1%, 4=99.9%, 8=0.0%, 16=0.0%, 32=0.0%, >=64=0.0%
+     submit    : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     complete  : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     issued rwts: total=87598,0,0,0 short=0,0,0,0 dropped=0,0,0,0
+     latency   : target=0, window=0, percentile=100.00%, depth=4
+
+Run status group 0 (all jobs):
+   READ: bw=17.1MiB/s (17.9MB/s), 17.1MiB/s-17.1MiB/s (17.9MB/s-17.9MB/s), io=342MiB (359MB), run=20012-20012msec
+
+Disk stats (read/write):
+  sdb: ios=87108/0, merge=0/0, ticks=1238659/0, in_queue=1241023, util=98.95%
+
+
+
+ in cent77 Run : fio -filename=/dev/sdc -ioengine=libaio -bs=4k -iodepth=4 -runtime=20 -direct=1 -rw=randread -name=randread -numjobs=16 -group_reporting -randrepeat=0 -refill_buffers 2>/dev/null
+	osdid=5008 host=cent77 disk=/dev/sdc fio sread: 
+randread: (g=0): rw=randread, bs=(R) 4096B-4096B, (W) 4096B-4096B, (T) 4096B-4096B, ioengine=libaio, iodepth=4
+...
+fio-3.7
+Starting 16 processes
+
+randread: (groupid=0, jobs=16): err= 0: pid=7: Wed Jun 10 07:35:48 2020
+   read: IOPS=4843, BW=18.9MiB/s (19.8MB/s)(379MiB/20014msec)
+    slat (nsec): min=1757, max=50296k, avg=18049.37, stdev=259905.21
+    clat (usec): min=27, max=155654, avg=13182.71, stdev=8345.99
+     lat (usec): min=354, max=190448, avg=13201.20, stdev=8357.93
+    clat percentiles (msec):
+     |  1.00th=[    5],  5.00th=[    7], 10.00th=[    8], 20.00th=[    9],
+     | 30.00th=[   10], 40.00th=[   11], 50.00th=[   12], 60.00th=[   13],
+     | 70.00th=[   15], 80.00th=[   16], 90.00th=[   20], 95.00th=[   24],
+     | 99.00th=[   57], 99.50th=[   65], 99.90th=[   89], 99.95th=[  102],
+     | 99.99th=[  129]
+   bw (  KiB/s): min=  208, max= 1580, per=6.23%, avg=1207.52, stdev=219.89, samples=633
+   iops        : min=   52, max=  395, avg=301.76, stdev=55.00, samples=633
+  lat (usec)   : 50=0.01%, 500=0.01%, 750=0.01%, 1000=0.01%
+  lat (msec)   : 2=0.03%, 4=0.25%, 10=35.22%, 20=55.88%, 50=7.30%
+  lat (msec)   : 100=1.23%, 250=0.05%
+  cpu          : usr=0.23%, sys=1.23%, ctx=87375, majf=1, minf=250
+  IO depths    : 1=0.1%, 2=0.1%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, >=64=0.0%
+     submit    : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     complete  : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     issued rwts: total=96928,0,0,0 short=0,0,0,0 dropped=0,0,0,0
+     latency   : target=0, window=0, percentile=100.00%, depth=4
+
+Run status group 0 (all jobs):
+   READ: bw=18.9MiB/s (19.8MB/s), 18.9MiB/s-18.9MiB/s (19.8MB/s-19.8MB/s), io=379MiB (397MB), run=20014-20014msec
+
+Disk stats (read/write):
+  sdc: ios=95960/0, merge=1/0, ticks=1227390/0, in_queue=1229915, util=97.36%
+
+
+
+ in cent77 Run : fio -filename=/dev/sdd -ioengine=libaio -bs=4k -iodepth=4 -runtime=20 -direct=1 -rw=randread -name=randread -numjobs=16 -group_reporting -randrepeat=0 -refill_buffers 2>/dev/null
+	osdid=5009 host=cent77 disk=/dev/sdd fio sread: 
+randread: (g=0): rw=randread, bs=(R) 4096B-4096B, (W) 4096B-4096B, (T) 4096B-4096B, ioengine=libaio, iodepth=4
+...
+fio-3.7
+Starting 16 processes
+
+randread: (groupid=0, jobs=16): err= 0: pid=7: Wed Jun 10 07:36:10 2020
+   read: IOPS=12.8k, BW=49.8MiB/s (52.3MB/s)(998MiB/20022msec)
+    slat (nsec): min=1960, max=435641k, avg=1018776.92, stdev=9670323.10
+    clat (usec): min=2, max=435821, avg=3983.87, stdev=18322.69
+     lat (usec): min=67, max=435918, avg=5003.51, stdev=20550.23
+    clat percentiles (usec):
+     |  1.00th=[   141],  5.00th=[   149], 10.00th=[   155], 20.00th=[   167],
+     | 30.00th=[   180], 40.00th=[   194], 50.00th=[   208], 60.00th=[   221],
+     | 70.00th=[   237], 80.00th=[   265], 90.00th=[   338], 95.00th=[ 16319],
+     | 99.00th=[101188], 99.50th=[122160], 99.90th=[177210], 99.95th=[183501],
+     | 99.99th=[202376]
+   bw (  KiB/s): min= 1464, max= 4928, per=6.19%, avg=3158.12, stdev=517.67, samples=636
+   iops        : min=  366, max= 1232, avg=789.23, stdev=129.45, samples=636
+  lat (usec)   : 4=0.01%, 10=0.01%, 20=0.01%, 50=0.03%, 100=0.03%
+  lat (usec)   : 250=75.84%, 500=17.44%, 750=0.63%, 1000=0.12%
+  lat (msec)   : 2=0.12%, 4=0.11%, 10=0.35%, 20=0.46%, 50=1.35%
+  lat (msec)   : 100=2.47%, 250=1.04%, 500=0.01%
+  cpu          : usr=0.05%, sys=5.72%, ctx=4805, majf=0, minf=265
+  IO depths    : 1=0.1%, 2=0.1%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, >=64=0.0%
+     submit    : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     complete  : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     issued rwts: total=255504,0,0,0 short=0,0,0,0 dropped=0,0,0,0
+     latency   : target=0, window=0, percentile=100.00%, depth=4
+
+Run status group 0 (all jobs):
+   READ: bw=49.8MiB/s (52.3MB/s), 49.8MiB/s-49.8MiB/s (52.3MB/s-52.3MB/s), io=998MiB (1047MB), run=20022-20022msec
+
+Disk stats (read/write):
+  sdd: ios=253455/0, merge=0/0, ticks=41284/0, in_queue=45037, util=94.85%
+
+
+*********** At 20200610-15-36-11 End Run fio test: hcitest fio sread bs=4k runtime=20 iodepth=4 jobs=16 ***********
+
+
+********** At 20200610-15-37-46 Start Run rados test: hcitest rados small pool=rbd bs=4096 runtime=20 jobs=16 **********
+Run : rados bench -p rbd -o 4096 -t 16 20 write --no-cleanup
+	hints = 1
+	Maintaining 16 concurrent writes of 4096 bytes to objects of size 4096 for up to 20 seconds or 0 objects
+	Object prefix: benchmark_data_Joyo-Dev_2476
+	  sec Cur ops   started  finished  avg MB/s  cur MB/s last lat(s)  avg lat(s)
+	    0      16        16         0         0         0           -           0
+	    1      16       162       146  0.568064  0.570312   0.0977956    0.105558
+	    2      16       312       296   0.57682  0.585938    0.020855    0.104102
+	    3      16       440       424  0.551216       0.5   0.0375073    0.108597
+	    4      16       572       556  0.542278  0.515625   0.0136715    0.113387
+	    5      16       712       696  0.543146  0.546875   0.0196829    0.114026
+	    6      16       860       844  0.548917  0.578125   0.0527441    0.111662
+	    7      16       996       980  0.546298   0.53125   0.0453432    0.112825
+	    8      16      1116      1100  0.536567   0.46875   0.0298124    0.115573
+	    9      16      1225      1209  0.524242  0.425781    0.165767    0.118425
+	   10      16      1340      1324  0.516708  0.449219   0.0548155    0.119636
+	   11      16      1449      1433  0.508402  0.425781   0.0422298    0.121394
+	   12      16      1575      1559  0.507034  0.492188   0.0650032    0.121834
+	   13      16      1715      1699  0.510078  0.546875   0.0262916    0.121998
+	   14      16      1838      1822  0.507944  0.480469   0.0753716    0.122561
+	   15      16      2003      1987  0.516994  0.644531   0.0483823    0.120039
+	   16      16      2168      2152  0.524944  0.644531    0.210244    0.118579
+	   17      16      2304      2288  0.525297   0.53125    0.339939    0.118333
+	   18      16      2473      2457  0.532772  0.660156   0.0367635    0.116655
+	   19      16      2626      2610  0.536171  0.597656   0.0145666    0.116125
+	2020-06-10 15:38:07.359175 min lat: 0.00828153 max lat: 0.586423 avg lat: 0.114271
+	  sec Cur ops   started  finished  avg MB/s  cur MB/s last lat(s)  avg lat(s)
+	   20      16      2805      2789  0.544305  0.699219   0.0283636    0.114271
+	Total time run:         20.1715
+	Total writes made:      2806
+	Write size:             4096
+	Object size:            4096
+	Bandwidth (MB/sec):     0.543388
+	Stddev Bandwidth:       0.0783659
+	Max bandwidth (MB/sec): 0.699219
+	Min bandwidth (MB/sec): 0.425781
+	Average IOPS:           139
+	Stddev IOPS:            20.0617
+	Max IOPS:               179
+	Min IOPS:               109
+	Average Latency(s):     0.114786
+	Stddev Latency(s):      0.0942879
+	Max latency(s):         0.586423
+	Min latency(s):         0.00828153
+Run : rados bench -p rbd -t 16 20 seq
+	hints = 1
+	  sec Cur ops   started  finished  avg MB/s  cur MB/s last lat(s)  avg lat(s)
+	    0      16        16         0         0         0           -           0
+	    1      16       385       369    1.4393   1.44141    0.031414   0.0425794
+	    2      16       844       828   1.61588   1.79297  0.00720875   0.0380718
+	    3      16      1261      1245   1.61912   1.62891   0.0304541   0.0382439
+	    4      16      1687      1671    1.6302   1.66406  0.00439005   0.0380049
+	    5      16      2096      2080   1.62355   1.59766    0.019676   0.0383201
+	    6      16      2442      2426    1.5782   1.35156  0.00521942   0.0393577
+	Total time run:       6.98347
+	Total reads made:     2806
+	Read size:            4096
+	Object size:          4096
+	Bandwidth (MB/sec):   1.56956
+	Average IOPS:         401
+	Stddev IOPS:          40.7218
+	Max IOPS:             459
+	Min IOPS:             346
+	Average Latency(s):   0.0397176
+	Max latency(s):       0.181182
+	Min latency(s):       0.000950114
+Run : rados bench -p rbd -t 16 20 rand
+	hints = 1
+	  sec Cur ops   started  finished  avg MB/s  cur MB/s last lat(s)  avg lat(s)
+	    0      16        16         0         0         0           -           0
+	    1      16       567       551   2.14932   2.15234  0.00117677   0.0286036
+	    2      16      1164      1148      2.24   2.33203   0.0604062    0.027579
+	    3      16      1705      1689   2.19764   2.11328   0.0608302    0.028174
+	    4      16      2369      2353   2.29648   2.59375   0.0176563   0.0270584
+	    5      16      3190      3174   2.47823   3.20703   0.0151683   0.0251274
+	    6      16      3908      3892   2.53244   2.80469  0.00714612   0.0246252
+	    7      16      4587      4571   2.54948   2.65234   0.0310084   0.0244626
+	    8      16      5245      5229   2.55203   2.57031   0.0309619   0.0244149
+	    9      16      5856      5840   2.53363   2.38672   0.0131071   0.0246123
+	   10      16      6662      6646   2.59503   3.14844   0.0065353   0.0240073
+	   11      16      7541      7525   2.67112   3.43359   0.0335113   0.0233642
+	   12      16      8364      8348   2.71633   3.21484   0.0141293   0.0229652
+	   13      16      9084      9068   2.72364    2.8125   0.0415215   0.0229085
+	   14      16      9856      9840   2.74443   3.01562   0.0209966   0.0227147
+	   15      16     10666     10650   2.77232   3.16406   0.0339613   0.0224942
+	   16      16     11093     11077   2.70329   1.66797  0.00157562   0.0230587
+	   17      16     11586     11570   2.65749   1.92578   0.0061766   0.0234843
+	   18      16     12479     12463   2.70354   3.48828   0.0101485   0.0230829
+	   19      16     13200     13184   2.70942   2.81641   0.0274235   0.0230364
+	2020-06-10 15:38:47.772331 min lat: 0.000653706 max lat: 0.165263 avg lat: 0.0229595
+	  sec Cur ops   started  finished  avg MB/s  cur MB/s last lat(s)  avg lat(s)
+	   20      16     13930     13914   2.71645   2.85156    0.011369   0.0229595
+	Total time run:       20.0304
+	Total reads made:     13930
+	Read size:            4096
+	Object size:          4096
+	Bandwidth (MB/sec):   2.71657
+	Average IOPS:         695
+	Stddev IOPS:          128.997
+	Max IOPS:             893
+	Min IOPS:             427
+	Average Latency(s):   0.0229945
+	Max latency(s):       0.165263
+	Min latency(s):       0.000653706
+Run : rados -p rbd cleanup
+	Warning: using slow linear search
+	Removed 2744 objects
+*********** At 20200610-15-39-03 End Run rados test: hcitest rados small pool=rbd bs=4096 runtime=20 jobs=16 ***********
+
+
+********** At 20200610-15-39-12 Start Run rados test: hcitest rados large pool=rbd bs=4096000 runtime=20 jobs=16 **********
+Run : rados bench -p rbd -o 4096000 -t 16 20 write --no-cleanup
+	hints = 1
+	Maintaining 16 concurrent writes of 4096000 bytes to objects of size 4096000 for up to 20 seconds or 0 objects
+	Object prefix: benchmark_data_Joyo-Dev_2570
+	  sec Cur ops   started  finished  avg MB/s  cur MB/s last lat(s)  avg lat(s)
+	    0      16        16         0         0         0           -           0
+	    1      16        22         6   23.4185   23.4375    0.655305    0.621528
+	    2      16        22         6   11.7107         0           -    0.621528
+	    3      16        22         6   7.80717         0           -    0.621528
+	    4      16        22         6   5.85566         0           -    0.621528
+	    5      16        22         6   4.68468         0           -    0.621528
+	    6      16        22         6   3.90397         0           -    0.621528
+	    7      16        22         6    3.3463         0           -    0.621528
+	    8      16        22         6   2.92806         0           -    0.621528
+	    9      16        22         6   2.60274         0           -    0.621528
+	   10      16        22         6   2.34248         0           -    0.621528
+	   11      16        22         6    2.1295         0           -    0.621528
+	   12      16        22         6   1.95209         0           -    0.621528
+	   13      16        22         6   1.80198         0           -    0.621528
+	   14      16        27        11   3.06772    1.5024     13.8722     6.61678
+	   15      16        31        15    3.9042    15.625     1.31776     7.84422
+	   16      16        32        16   3.90423   3.90625    0.620469     7.39274
+	   17      16        32        16   3.67464         0           -     7.39274
+	   18      16        32        16   3.47046         0           -     7.39274
+	   19      16        32        16   3.28777         0           -     7.39274
+	2020-06-10 15:39:34.195348 min lat: 0.195101 max lat: 18.8341 avg lat: 7.51743
+	  sec Cur ops   started  finished  avg MB/s  cur MB/s last lat(s)  avg lat(s)
+	   20      16        35        19   3.70896   2.92969    0.195101     7.51743
+	   21      13        36        23   4.27603    15.625      19.966     8.44272
+	   22      13        36        23   4.08173         0           -     8.44272
+	   23      13        36        23   3.90426         0           -     8.44272
+	   24      13        36        23   3.74158         0           -     8.44272
+	Total time run:         24.5799
+	Total writes made:      36
+	Write size:             4096000
+	Object size:            4096000
+	Bandwidth (MB/sec):     5.72115
+	Stddev Bandwidth:       6.24913
+	Max bandwidth (MB/sec): 23.4375
+	Min bandwidth (MB/sec): 0
+	Average IOPS:           1
+	Stddev IOPS:            1.61009
+	Max IOPS:               6
+	Min IOPS:               0
+	Average Latency(s):     10.5937
+	Stddev Latency(s):      8.17154
+	Max latency(s):         24.5795
+	Min latency(s):         0.195101
+Run : rados bench -p rbd -t 16 20 seq
+	hints = 1
+	  sec Cur ops   started  finished  avg MB/s  cur MB/s last lat(s)  avg lat(s)
+	    0      16        16         0         0         0           -           0
+	    1      16        18         2   7.79754    7.8125    0.805467    0.760352
+	    2      16        33        17   33.0568   58.5938      1.9798     1.12282
+	Total time run:       2.69792
+	Total reads made:     36
+	Read size:            4096000
+	Object size:          4096000
+	Bandwidth (MB/sec):   52.1234
+	Average IOPS:         13
+	Stddev IOPS:          9.19239
+	Max IOPS:             15
+	Min IOPS:             2
+	Average Latency(s):   1.18034
+	Max latency(s):       2.69335
+	Min latency(s):       0.255564
+Run : rados bench -p rbd -t 16 20 rand
+	hints = 1
+	  sec Cur ops   started  finished  avg MB/s  cur MB/s last lat(s)  avg lat(s)
+	    0      16        16         0         0         0           -           0
+	    1      16        18         2    7.8026    7.8125    0.915499    0.797916
+	    2      16        36        20   31.3264   70.3125     1.62962     1.05688
+	    3      16        54        38   42.4132   70.3125    0.293012     1.33696
+	    4      16        87        71   61.5833   128.906    0.490521    0.943071
+	    5      16       121       105     74.52   132.812    0.630361    0.791994
+	    6      16       151       135   80.9772   117.188    0.423197     0.74384
+	    7      16       182       166   86.2451   121.094    0.265332    0.688866
+	    8      16       222       206    94.388    156.25    0.275969    0.641552
+	    9      16       247       231   94.6969   97.6562    0.304252    0.630479
+	   10      16       279       263   97.5527       125    0.715766    0.623915
+	   11      16       301       285   96.5387   85.9375    0.437741    0.615034
+	   12      16       335       319   99.4121   132.812    0.367856     0.61589
+	   13      16       376       360   103.864   160.156    0.179491    0.590597
+	   14      16       421       405    108.76   175.781   0.0755472    0.562527
+	   15      16       465       449     112.8   171.875    0.131347     0.54429
+	   16      16       501       485   114.445   140.625    0.589292    0.534112
+	   17      16       526       510   113.465   97.6562    0.244945      0.5331
+	   18      16       563       547   115.135   144.531    0.476287    0.534109
+	   19      16       601       585   116.824   148.438    0.519123    0.525616
+	Total time run:       20.4212
+	Total reads made:     610
+	Read size:            4096000
+	Object size:          4096000
+	Bandwidth (MB/sec):   116.683
+	Average IOPS:         29
+	Stddev IOPS:          10.5703
+	Max IOPS:             45
+	Min IOPS:             2
+	Average Latency(s):   0.533678
+	Max latency(s):       2.49382
+	Min latency(s):       0.0315423
+Run : rados -p rbd cleanup
+	Removed 36 objects
+*********** At 20200610-15-40-27 End Run rados test: hcitest rados large pool=rbd bs=4096000 runtime=20 jobs=16 ***********
+
+
+********** At 20200610-15-40-52 Start Run rbd test: hcitest rbd sread pool=rbd bs=4K total=100M jobs=16 **********
+Run : rbd bench -p rbd --io-type read --io-pattern rand --io-size 4K --io-total 100M --io-threads 16 foo
+	bench  type read io_size 4096 io_threads 16 bytes 104857600 pattern random
+	  SEC       OPS   OPS/SEC   BYTES/SEC
+	    1       560    626.77  2567242.80
+	    2      1232    652.72  2673539.90
+	    3      2000    693.98  2842525.46
+	    4      2912    750.00  3072000.18
+	    5      3920    803.10  3289503.55
+	    6      4624    815.08  3338577.01
+	    7      5584    870.92  3567298.98
+	    8      6784    956.42  3917486.03
+	    9      7936   1005.00  4116484.33
+	   10      8736    961.47  3938178.70
+	   11      9776   1029.78  4217987.85
+	   12     10800   1038.84  4255076.12
+	   13     12272   1097.60  4495769.86
+	   14     13344   1080.74  4426692.50
+	   15     14688   1191.11  4878805.96
+	   16     16080   1262.06  5169406.50
+	   17     17456   1335.74  5471197.58
+	   18     18592   1265.77  5184602.74
+	   19     19616   1252.90  5131864.46
+	   20     20656   1195.03  4894859.71
+	   21     21904   1164.33  4769113.43
+	   22     23168   1144.46  4687708.54
+	   23     24416   1164.80  4771021.07
+	elapsed:    24  ops:    25600  ops/sec:  1066.31  bytes/sec: 4367611.05
+	
+*********** At 20200610-15-41-17 End Run rbd test: hcitest rbd sread pool=rbd bs=4K total=100M jobs=16 ***********
+
+

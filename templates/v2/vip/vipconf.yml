@@ -1,0 +1,19 @@
+- name: check keepalived service for keepalived.conf is exist
+  stat: path=/var/lib/hciceph/{{cluster}}-addon/{cname}}/keepalived.conf
+  register: kadconf
+
+- name: delete the keepalived config file
+  file:
+    path: /var/lib/hciceph/{{cluster}}-addon/{{cname}}
+    state: absent
+  when: kadconf.stat.exists and not kadconf.stat.isreg
+
+- name: create directory for keepalived.conf data
+  file:
+    path: /var/lib/hciceph/{{cluster}}-addon/{{cname}}/
+    state: directory
+
+- name: copy keepalived service conf file
+  template:
+    src: keepalived.conf
+    dest: /var/lib/hciceph/{{cluster}}-addon/{{cname}}/keepalived.conf

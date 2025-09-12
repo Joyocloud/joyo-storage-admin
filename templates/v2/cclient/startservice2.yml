@@ -1,0 +1,141 @@
+---
+- name: "install cloud client container in local network"
+  hosts: ['{{hosts_string}}']
+  vars:
+    ansible_python_interpreter: '{{pythonPath}}'
+  gather_facts: no
+  tasks:
+    - name: check hciceph repositories is existed
+      stat: path=/etc/yum.repos.d/hciceph.repo
+      register: hcirepo
+
+    - name: Add hciceph repositories
+      yum_repository:
+        name: hciceph
+        description: hciceph YUM repo
+        baseurl: http://{{RegAddr}}:{{rpmport}}/hciceph{{cephversion}}
+        gpgcheck: no
+        priority: 1
+      when: not hcirepo.stat.exists
+
+    - name: install the latest version of librbd1 rbd-nbd ceph-fuse
+      yum:
+        name: [librbd1, rbd-nbd, ceph-fuse]
+        state: present
+        update_cache: yes
+
+    - name: copy ceph conf
+      copy:
+        src: /etc/ceph
+        dest: /etc
+
+    - name: try to find ceph-common rpm
+      shell: rpm -qa 2>/dev/null | grep ceph-common
+      register: cephrpm
+      ignore_errors: True
+      args:
+        warn: false
+      changed_when: False
+
+    - block:
+        - name: uninstall urllib3
+          pip:
+            name: urllib3
+            state: absent
+
+        - name: install the latest version of ceph-common
+          yum:
+            name: ceph-common
+            state: latest
+          ignore_errors: True
+
+        - name: try to find urlib3 for python
+          shell: pip list 2>/dev/null | grep urllib3
+          register: urlversion
+          ignore_errors: True
+          changed_when: False
+
+        - block:
+          - name: copy urllib3 wheel package
+            copy:
+              src: urllib3-1.25.6-py2.py3-none-any.whl
+              dest: /tmp/urllib3-1.25.6-py2.py3-none-any.whl
+
+          - name: install urllib3 for python
+            shell: pip install /tmp/urllib3-1.25.6-py2.py3-none-any.whl
+
+          - name: delete tmpfile for urllib3
+            file:
+              path: /tmp/urllib3-1.25.6-py2.py3-none-any.whl
+              state: absent
+          when: '"1.25.6" not in urlversion.stdout'
+
+      when: '"ceph-common" not in cephrpm.stdout'
+
+    - block:
+        - name: check client container is running or install it
+          community.docker.docker_container:
+            name: '{{cname}}'
+            hostname: '{{cname}}'
+            image: '{{image_name}}'
+            privileged: yes
+            network_mode: host
+            restart_policy: unless-stopped
+            capabilities:
+              - 'ALL'
+            env:
+                TZ: "Asia/Shanghai"
+                KV_TYPE: 'etcd'
+                ETCD_ENDPOINTS: '{{endpoints}}'
+                CLUSTER: '{{cluster}}'
+                CHECK_PORT: '{{checkport}}'
+                CHECK_PROTOCOL: '{{checkprotol}}'
+                WAIT_TIME: 1d
+                NAS_PATH: /mnt/cephfs
+            volumes:
+                - /etc/localtime:/etc/localtime:ro
+                - /lib/modules:/lib/modules
+                - /dev/:/dev/
+            command: watch
+      when: checklisten == 'check'
+
+    - block:
+        - name: check client container is running or install it
+          community.docker.docker_container:
+            name: '{{cname}}'
+            hostname: '{{cname}}'
+            image: '{{image_name}}'
+            privileged: yes
+            network_mode: host
+            restart_policy: unless-stopped
+            capabilities:
+              - 'ALL'
+            env:
+                TZ: "Asia/Shanghai"
+                KV_TYPE: 'etcd'
+                ETCD_ENDPOINTS: '{{endpoints}}'
+                CLUSTER: '{{cluster}}'
+                CHECK_PORT: '{{checkport}}'
+                CHECK_PROTOCOL: '{{checkprotol}}'
+                WAIT_TIME: 1d
+                NAS_PATH: /mnt/cephfs
+            volumes:
+                - /etc/localtime:/etc/localtime:ro
+                - /lib/modules:/lib/modules
+                - /dev/:/dev/
+            command: watch
+      when: checklisten == 'nocheck'
+
+    - name: copy hc command
+      copy:
+        src: hc
+        dest: /usr/bin
+        mode: 0550
+
+    - name: replace clustername
+      replace:
+        path: /usr/bin/hc
+        regexp: 'ClusterName'
+        replace: '{{cluster}}'
+
+

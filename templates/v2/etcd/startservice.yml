@@ -1,0 +1,15 @@
+---
+- name: "install service"
+  hosts: ['{{hosts_string}}']
+  gather_facts: no
+  tasks:
+    - name: check container is running
+      shell: docker ps | grep {{cname}}
+      register: running
+      failed_when: False
+      changed_when: False
+
+    - block:
+        - name: start  container
+          shell: docker start {{cname}}
+      when: running.rc != 0

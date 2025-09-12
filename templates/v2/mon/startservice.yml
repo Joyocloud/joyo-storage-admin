@@ -1,0 +1,87 @@
+---
+- name: "install mon service"
+  hosts: ['{{hosts_string}}']
+  vars:
+    ansible_python_interpreter: '{{pythonPath}}'
+  gather_facts: no
+  tasks:
+    - name: create folder for log
+      file:
+        path: /var/log/hciceph
+        state: directory
+        mode: 0777
+
+    - name: copy hciceph.log.conf
+      copy:
+        src: hciceph.log
+        dest: /etc/logrotate.d/hciceph
+        mode: 0644
+
+    - block:
+        - name: check mon container is running or install it
+          community.docker.docker_container:
+            name: '{{cname}}'
+            image: '{{image_name}}'
+            network_mode: host
+            restart_policy: '{{restart_policy}}'
+            log_driver: "json-file"
+            log_options:
+                max-size: "20m"
+                max-file: "5"
+            env:
+                TZ: "Asia/Shanghai"
+                KV_TYPE: 'etcd'
+                ETCD_ENDPOINTS: '{{endpoints}}'
+                CLUSTER: '{{cluster}}'
+                MON_IP: '{{monip}}'
+                CEPH_PUBLIC_NETWORK: '{{public_network}}'
+                CEPH_CLUSTER_NETWORK: '{{cluster_network}}'
+                CHECK_PORT: '{{checkport}}'
+                CHECK_PROTOCOL: '{{checkprotol}}'
+                HOSTSVC: 'mon'
+            volumes:
+                - /etc/localtime:/etc/localtime:ro
+                - /var/lib/hciceph/{{cluster}}/:/var/lib/ceph/
+                - /var/log/hciceph/:/var/log/ceph/
+            command: mon
+      when: checklisten == 'check'
+
+    - block:
+        - name: check mon container is running or install it
+          community.docker.docker_container:
+            name: '{{cname}}'
+            image: '{{image_name}}'
+            network_mode: host
+            restart_policy: '{{restart_policy}}'
+            log_driver: "json-file"
+            log_options:
+                max-size: "20m"
+                max-file: "5"
+            env:
+                TZ: "Asia/Shanghai"
+                KV_TYPE: 'etcd'
+                ETCD_ENDPOINTS: '{{endpoints}}'
+                CLUSTER: '{{cluster}}'
+                MON_IP: '{{monip}}'
+                CEPH_PUBLIC_NETWORK: '{{public_network}}'
+                CEPH_CLUSTER_NETWORK: '{{cluster_network}}'
+                HOSTSVC: 'mon'
+            volumes:
+                - /etc/localtime:/etc/localtime:ro
+                - /var/lib/hciceph/{{cluster}}/:/var/lib/ceph/
+                - /var/log/hciceph/:/var/log/ceph/
+            command: mon
+      when: checklisten == 'nocheck'
+
+    - name: copy login ceph-mon
+      copy:
+        src: hm
+        dest: /usr/bin
+        mode: 0550
+
+    - name: replace clustername
+      replace:
+        path: /usr/bin/hm
+        regexp: 'ClusterName'
+        replace: '{{cluster}}'
+

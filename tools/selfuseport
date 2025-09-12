@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+import socket
+import os
+port = 51000
+s=socket.socket()
+s.bind(('', port))
+while True:
+    s.listen(5)
+    cs,address = s.accept()
+    cs.send('TCP OK')
+    cs.close()
+s.close()
+

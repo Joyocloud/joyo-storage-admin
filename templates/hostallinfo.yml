@@ -1,0 +1,4 @@
+---
+- name: "check host info"
+  hosts: ['{{hosts_string}}']
+  gather_facts: yes

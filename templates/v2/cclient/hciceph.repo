@@ -1,0 +1,12 @@
+[hciceph]
+baseurl = http://reginst.hciceph.com:8001/hciceph16.2.15
+gpgcheck = 0
+name = hciceph YUM repo
+priority = 1
+
+[centosAddon]
+baseurl = http://reginst.hciceph.com:8001/centosAddon
+gpgcheck = 0
+name = hciceph YUM repo
+priority = 1
+

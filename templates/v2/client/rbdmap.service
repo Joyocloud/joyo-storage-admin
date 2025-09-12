@@ -1,0 +1,16 @@
+[Unit]
+Description=Map RBD devices
+
+After=docker.service network-online.target
+Wants=docker.service network-online.target remote-fs-pre.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/rbdmap map
+ExecReload=/usr/bin/rbdmap map
+ExecStop=/usr/bin/rbdmap unmap-all
+
+[Install]
+WantedBy=multi-user.target
+

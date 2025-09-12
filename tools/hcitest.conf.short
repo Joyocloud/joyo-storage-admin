@@ -1,0 +1,39 @@
+net:
+    runtime: 10
+dd:
+    small:
+        blocksize: 4k
+        count: 10000
+    large:
+        blocksize: 4M
+        count: 200
+fio:
+    small:
+        blocksize: 4k
+        runtime: 20
+        iodepth: 4
+        jobs: 1
+    large:
+        blocksize: 4M
+        runtime: 20
+        iodepth: 4
+        jobs: 1
+rados:
+    small:
+        blocksize: 4096
+        runtime: 20
+        jobs: 16
+    large:
+        blocksize: 4096000
+        runtime: 20
+        jobs: 16
+rbd:
+    small:
+        blocksize: 4K
+        allsize: 1G
+        jobs: 16
+    large:
+        blocksize: 4M
+        allsize: 1G
+        jobs: 16
+

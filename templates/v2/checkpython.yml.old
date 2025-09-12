@@ -1,0 +1,77 @@
+---
+- name: "check pip package"
+  hosts: ['{{hosts_string}}']
+  gather_facts: no
+  tasks:
+    - name: check pip version
+      command: pip --version
+      register: pip_version
+      ignore_errors: True
+      changed_when: false
+
+    - block:
+        - name: copy pip wheel package
+          copy: 
+            src: pipwheel/
+            dest: /tmp/pipwheel
+
+        - name: install pip package
+          shell: python /tmp/pipwheel/get-pip.py --no-index --find-links=/tmp/pipwheel
+
+        - name: delete tmpfile for pip
+          file:
+            path: /tmp/pipwheel
+            state: absent
+      when: pip_version is failed    
+
+    - name: copy pip.conf
+      copy:
+        src: pip.conf
+        dest: /root/.pip/
+        mode: 0550
+
+    - name: pip install urllib3
+      pip:
+        name: urllib3
+        state: latest
+      register: urlib3_version
+      ignore_errors: True
+
+    - block:  
+      - name: copy urllib3 wheel package
+        copy:
+          src: dockerwheel/urllib3-1.25.6-py2.py3-none-any.whl
+          dest: /tmp/urllib3-1.25.6-py2.py3-none-any.whl
+
+      - name: install urllib3 for python
+        shell: pip install /tmp/urllib3-1.25.6-py2.py3-none-any.whl
+
+      - name: delete tmpfile for urllib3
+        file:
+          path: /tmp/urllib3-1.25.6-py2.py3-none-any.whl
+          state: absent
+      when: urlib3_version is failed
+
+    - name: pip install docker
+      pip:
+        name: docker
+        state: latest
+      register: docker_version
+      ignore_errors: True
+
+    - block:
+        - name: copy docker wheel package
+          copy: 
+            src: dockerwheel/
+            dest: /tmp/dockerwheel
+
+        - name: install docker for python
+          shell: pip install --no-index --find-links=/tmp/dockerwheel  docker
+
+        - name: delete tmpfile for docker
+          file:
+            path: /tmp/dockerwheel
+            state: absent
+      when: docker_version is failed    
+
+

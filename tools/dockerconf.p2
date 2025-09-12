@@ -1,0 +1,162 @@
+#!/usr/bin/env python
+import commands
+import sys
+import os
+import json
+
+verbose = False
+verbose = True
+
+def addregistry(registrysource):
+    dockercon = "/etc/sysconfig/docker"
+    if os.path.exists(dockercon):
+        linuxos = 'centos'
+        replaystr1 = "OPTIONS='--selinux-enabled"
+        replaystr2 = 'OPTIONS="--selinux-enabled'
+    else:
+        dockercon = "/etc/default/docker"
+        if not os.path.exists(dockercon):
+            print "FAILED find " + dockercon
+            return 2
+        linuxos = 'ubuntu'
+        replaystr1 = "DOCKER_OPTS='--insecure-registry"
+        replaystr2 = 'DOCKER_OPTS="--insecure-registry'
+
+    addregistry = " --insecure-registry=" + registrysource
+
+    if verbose:
+        print dockercon
+        print registrysource
+
+    lines = []
+    try:
+        with open(dockercon, 'r') as f:
+            lines = f.readlines()
+    except IOError as err:
+        print('File Error:'+str(err))
+        print "FAILED to OPEN"
+        return 2
+
+    isfind = False
+    newlines = []
+    for line in lines:
+        if line[0] == '#' :
+            newlines.append(line)
+            continue
+        if line.find(registrysource) >= 0:
+            if verbose:
+                print registrysource, 'is in docker config'
+            print "NOCHANGE"
+            return 0
+        if line.find(replaystr1) >= 0 or line.find(replaystr2) >= 0:
+            if verbose:
+                print line
+            isfind = True
+            line = line.strip()
+            linelen = len(line) - 1
+            if line[linelen] != "'" and line[linelen] != '"':
+                if verbose:
+                    print("There are some error in %s file" % dockercon)
+                print "FAILED FORMAT"
+                return 4
+            newline = line[0:linelen] + addregistry + line[linelen] + "\n"
+            if verbose:
+                print 'newline:', newline
+            newlines.append(newline)
+            continue
+        newlines.append(line)
+
+    if not isfind:
+        if verbose:
+            print("There are some error in %s file" % dockercon)
+        print "FAILED FORMAT"
+        return 1
+    try:
+        with open(dockercon, 'w') as f:
+            f.writelines(newlines)
+        if verbose:
+            print('Add %s for docker registry' % registrysource)
+        print "RESTART"
+        return 0
+    except IOError as err:
+        print('File Error:'+str(err))
+        print "FAILED to WRITE"
+        return 3
+
+def addceregistry(registrysource):
+    dockercon = "/etc/docker/daemon.json"
+    if verbose:
+        print dockercon
+        print registrysource
+
+    if not os.path.exists(dockercon) :
+        try:
+            #text = '{ "insecure-registries":["reginst.hciceph.com:7500"] }'
+            text = '{ "insecure-registries":["' + registrysource + '"] }'
+            with open(dockercon, 'w') as f:
+                text = f.write(text)
+            print "RESTART"
+            return 0
+        except IOError as err:
+            print('File Error:'+str(err))
+            print "FAILED to WRITE"
+            return 3
+
+    try:
+        with open(dockercon, 'rt') as f:
+            text = f.read()
+    except IOError as err:
+        print('File Error:'+str(err))
+        print "FAILED to OPEN"
+        return 2
+
+    jsondata = json.loads(text)
+    if not jsondata.has_key('insecure-registries') :
+        jsondata['insecure-registries'] = [ registrysource ]
+    else:
+        registry = jsondata['insecure-registries']
+        if registrysource in jsondata['insecure-registries'] :
+            if verbose:
+                print registrysource, 'is in docker config'
+            print "NOCHANGE"
+            return 0
+        else:
+            jsondata['insecure-registries'].append(registrysource)
+
+    try:
+        with open(dockercon, 'w') as f:
+            text = json.dumps(jsondata)
+            f.write(text)
+        if verbose:
+            print('Add %s for docker registry' % registrysource)
+        print "RESTART"
+        return 0
+    except IOError as err:
+        print('File Error:'+str(err))
+        print "FAILED to WRITE"
+        return 3
+
+
+def main(argv):
+    if argv[0] == '':
+        print "Error parameter"
+        sys.exit(4)
+    registrysource = argv[0]    
+    dockerversion = argv[1]
+    if verbose:
+        print 'registrysource:', registrysource
+        print 'dockerversion:', dockerversion
+
+    if dockerversion == 'docker-ce':
+        result = addceregistry(registrysource)
+        sys.exit(result)
+    elif dockerversion == 'docker':
+        result = addregistry(registrysource)
+        sys.exit(result)
+    else:
+        print "don't check docker package"
+        sys.exit(0)
+
+if __name__ == "__main__":
+   main(sys.argv[1:])
+

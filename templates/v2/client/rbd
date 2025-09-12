@@ -1,0 +1,2 @@
+#!/bin/bash
+docker exec -i ClusterName-client /usr/bin/rbd --id hciclient --cluster ClusterName "$@"

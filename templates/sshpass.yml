@@ -1,0 +1,11 @@
+---
+- name: "Setup SSH"
+  hosts: ["{{hosts_string}}"]
+  gather_facts: no
+  vars:
+    ansible_ssh_pass: "{{password}}"
+  tasks:
+  - name: install ssh key
+    authorized_key: user=root 
+                    key="{{id_rsa_pub}}"
+                    state=present

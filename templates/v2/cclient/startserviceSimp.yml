@@ -1,0 +1,106 @@
+---
+- name: "install cloud client container"
+  hosts: ['{{hosts_string}}']
+  vars:
+    ansible_python_interpreter: '{{pythonPath}}'
+  gather_facts: no
+  tasks:
+    - name: check hciceph repositories is existed
+      stat: path=/etc/yum.repos.d/hciceph.repo
+      register: hcirepo
+
+    - name: Add hciceph repositories
+      yum_repository:
+        name: hciceph
+        description: hciceph YUM repo
+        baseurl: http://{{RegAddr}}:{{rpmport}}/hciceph{{cephversion}}
+        file: hciceph
+        gpgcheck: no
+        priority: 1
+      when: not hcirepo.stat.exists
+
+    - name: Add centosAddon repositories
+      yum_repository:
+        name: centosAddon
+        description: cento YUM repo
+        baseurl: http://{{RegAddr}}:{{rpmport}}/centosAddon
+        file: hciceph
+        gpgcheck: no
+        priority: 1
+      when: not hcirepo.stat.exists
+
+    - block:
+        - name: check client container is running or install it
+          community.docker.docker_container:
+            name: '{{cname}}'
+            hostname: '{{cname}}'
+            image: '{{image_name}}'
+            restart_policy: unless-stopped
+            network_mode: host
+            env:
+                TZ: "Asia/Shanghai"
+                KV_TYPE: 'etcd'
+                ETCD_ENDPOINTS: '{{endpoints}}'
+                CLUSTER: '{{cluster}}'
+                CHECK_PORT: '{{checkport}}'
+                CHECK_PROTOCOL: '{{checkprotol}}'
+                WAIT_TIME: 1d
+                HOSTSVC: 'cloudclient'
+            volumes:
+                - /etc/localtime:/etc/localtime:ro
+                - /etc/ceph:/etc/cephHost
+                - /usr/bin:/opt/cclient/bin
+                - /usr/lib64/hciceph:/opt/cclient/hcicephLib
+                - /usr/lib/python3.6/site-packages:/opt/cclient/pylib
+                - /usr/lib64/python3.6/site-packages:/opt/cclient/pylib64
+            command: cclient
+      when: checklisten == 'check'
+
+    - block:
+        - name: check client container is running or install it
+          community.docker.docker_container:
+            name: '{{cname}}'
+            hostname: '{{cname}}'
+            image: '{{image_name}}'
+            restart_policy: unless-stopped
+            network_mode: host
+            env:
+                TZ: "Asia/Shanghai"
+                KV_TYPE: 'etcd'
+                ETCD_ENDPOINTS: '{{endpoints}}'
+                CLUSTER: '{{cluster}}'
+                CHECK_PORT: '{{checkport}}'
+                CHECK_PROTOCOL: '{{checkprotol}}'
+                WAIT_TIME: 1d
+                HOSTSVC: 'cloudclient'
+            volumes:
+                - /etc/localtime:/etc/localtime:ro
+                - /etc/ceph:/etc/cephHost
+                - /usr/bin:/opt/cclient/bin
+                - /usr/lib64/hciceph:/opt/cclient/hcicephLib
+                - /usr/lib/python3.6/site-packages:/opt/cclient/pylib
+                - /usr/lib64/python3.6/site-packages:/opt/cclient/pylib64
+            command: cclient
+      when: checklisten == 'nocheck'
+
+    - name: copy hc command
+      copy:
+        src: hc
+        dest: /usr/bin
+        mode: 0550
+
+    - name: replace clustername
+      replace:
+        path: /usr/bin/hc
+        regexp: 'ClusterName'
+        replace: '{{cluster}}'
+
+    - name: copy ld hciceph.conf command
+      copy:
+        src: hciceph.conf
+        dest: /etc/ld.so.conf.d/
+        mode: 0622
+
+    - name: update ldconfig
+      command: ldconfig
+

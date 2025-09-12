@@ -1,0 +1,8 @@
+---
+- name: "get hciceph osd status"
+  hosts: ['{{hosts_string}}']
+  gather_facts: no
+  tasks:
+    - name: osd_status
+      script: /usr/bin/getinfo {{cname}} osdlvmnum {{osd_disk}}
+      failed_when: False

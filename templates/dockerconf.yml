@@ -1,0 +1,16 @@
+---
+- name: "check docker service"
+  hosts: ['{{hosts_string}}']
+  gather_facts: no
+  tasks:
+    - name: add registry for docker
+      script: /usr/bin/dockerconf '{{regurl}}' '{{dockerversion}}'
+      register: dockerconf
+      changed_when: false
+
+    - name: restart docker service
+      service: name=docker state=restarted
+      when: dockerconf.stdout.find("RESTART") != -1
+
+    - name: check docker status
+      service: name=docker state=started enabled=yes

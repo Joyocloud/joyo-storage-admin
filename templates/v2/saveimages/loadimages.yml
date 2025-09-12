@@ -1,0 +1,12 @@
+---
+- name: "local images"
+  hosts: ['{{hosts_string}}']
+  gather_facts: no
+  tasks:
+    - name: copy loadimages.sh file
+      copy:
+        src: /tmp/loadimages.sh
+        dest: "{{save_path}}"
+        force: yes
+        mode: 0755
+

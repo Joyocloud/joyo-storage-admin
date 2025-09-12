@@ -1,0 +1,3 @@
+pyinstaller -F getinfo.py
+cp dist/getinfo getinfo.x86
+

@@ -1,0 +1,42 @@
+---
+- name: "delete container service"
+  hosts: ['{{hosts_string}}']
+  vars:
+    ansible_python_interpreter: '{{pythonPath}}'
+  gather_facts: no
+  tasks:
+    - name: Delete container
+      community.docker.docker_container:
+        name: '{{cname}}'
+        state: absent
+
+    - name: delete the config file and data
+      file:
+        path: /var/lib/hciceph/{{cluster}}/{{mvpath}}
+        state: absent
+
+    - name: delete the config2 file and data
+      file:
+        path: /var/lib/hciceph/{{cluster}}-addon/{{mvpath}}
+        state: absent
+
+    - name: delete hc command
+      file:
+        path: /usr/bin/hc
+        state: absent
+
+    - name: delete ceph conf
+      file:
+        path: /etc/ceph
+        state: absent
+
+    - name: uninstall the latest version of ceph-common
+      yum:
+        name: [ceph-common, python-cephfs, ceph-fuse, libcephfs2, rbd-nbd, python-rbd, python-rados, libradosstriper1, librgw2, python-rgw, librados2, librbd1]
+        state: absent
+
+    - name: delete yum repo
+      file:
+        path: /etc/yum.repos.d/hciceph.repo
+        state: absent
+

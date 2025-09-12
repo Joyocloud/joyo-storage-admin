@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+#getinfo has not postfix .py
+import sys
+import os
+import json
+
+if sys.version_info.major < 3:
+    import commands
+    def getstatusoutput(cmd):
+        (status, text) = commands.getstatusoutput(cmd)
+        return status, text
+else:
+    import subprocess
+    def getstatusoutput(cmd):
+        p = subprocess.Popen([cmd], stdout=subprocess.PIPE,stderr=subprocess.PIPE, shell=True)
+        stdout, stderr = p.communicate()
+        if p.returncode:
+            stderr = stderr.decode(encoding='utf-8')
+            return p.returncode, stderr
+        else:
+            stdout = stdout.decode(encoding='utf-8')
+            return p.returncode, stdout
+
+def main(argv):
+    if len(argv) < 2:
+        print("Error parameter")
+        sys.exit(4)
+    name = argv[0]
+    command = argv[1]
+    if command == 'status':
+        cmd = "docker inspect " +  name
+    elif command == 'logsinfo':
+        cmd = "docker logs " +  name
+    elif command == 'osdlvmnum':
+        osd_disk = argv[2]
+        if os.path.islink(osd_disk):
+	        realdisk = os.path.realpath(osd_disk)
+        else:
+            realdisk = osd_disk
+        cmd = "docker exec " +  name + " ceph-volume lvm list " + realdisk + " --format json 2>/dev/null"
+        (status, text) = getstatusoutput(cmd)
+        if status != 0:
+            sys.exit(1)
+
+        try:
+            jdata = json.loads(text)
+            osdID = ''
+            osdFsid = ''
+            for key, value in jdata.items():
+                osdID = key
+                osdFsid = value[0]['tags']['ceph.osd_fsid']
+            if not osdID:
+                sys.exit(1)
+        except:
+            print("get osdID is error")
+            sys.exit(1)
+
+        cmd = "docker exec " +  name + " mount | grep /var/lib/ceph/osd/ | grep " + osdID + " 2>/dev/null"
+
+    elif command == 'osdnum':
+        osd_disk = argv[2]
+        if os.path.islink(osd_disk):
+	        realdisk = os.path.realpath(osd_disk)
+        else:
+            realdisk = osd_disk
+        cmd = "docker exec " +  name + " mount | grep " + realdisk + ' 2>/dev/null'
+    elif command == 'realdisk':
+        osd_disk = argv[2]
+        if os.path.islink(osd_disk):
+	        realdisk = os.path.realpath(osd_disk)
+        else:
+            realdisk = osd_disk
+        print(realdisk)
+        sys.exit(0)
+    elif command == 'iddisk':
+        osd_disk_list = argv[2].split(',')
+        wwnpath = '/dev/disk/by-id/'
+        iddisks = {}
+        for diskname in os.listdir(wwnpath):
+            if diskname[0:4] != 'wwn-' and diskname[0:5] != 'nvme-' and diskname[0:7] != 'virtio-':
+                continue
+            diskname = wwnpath + diskname
+            if diskname in osd_disk_list:
+                iddisks[diskname] = diskname
+                continue
+
+            if os.path.islink(diskname):
+                linkdisk = os.path.realpath(diskname)
+            else:
+                linkdisk = diskname
+            if linkdisk in osd_disk_list:
+                iddisks[linkdisk] = diskname
+        if iddisks:
+            print(json.dumps(iddisks))
+            sys.exit(0)
+        else:
+            print(None)
+            sys.exit(1)
+    else:
+        cmd = "docker exec " +  name + " " + command + ' 2>/dev/null'
+    (status, text) = getstatusoutput(cmd)
+    print(text)
+    if status == 0:
+        sys.exit(0)
+    else:
+        sys.exit(1)
+
+if __name__ == "__main__":
+   main(sys.argv[1:])
+

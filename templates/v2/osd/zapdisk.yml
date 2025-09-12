@@ -1,0 +1,29 @@
+---
+- name: "zap osd disk"
+  hosts: ['{{hosts_string}}']
+  vars:
+    ansible_python_interpreter: '{{pythonPath}}'
+  gather_facts: no
+  tasks:
+    - name: zap osd disk
+      community.docker.docker_container:
+        name: '{{cname}}'
+        image: '{{image_name}}'
+        privileged: yes
+        network_mode: host
+        env:
+            TZ: "Asia/Shanghai"
+            OSD_DEVICE: '{{zapdisk}}'
+            FORCE_ZAP: '{{forcezap}}'
+            ZAP_MODE: '{{zap_mode}}'
+            OSD_FILESTORE: '{{osd_filestore}}'
+            OSD_BLUESTORE: '{{osd_bluestore}}'
+        volumes:
+            - /dev/:/dev/
+            - /etc/localtime:/etc/localtime:ro
+            - /sys/:/sys/
+            - /run/lvm/:/run/lvm/
+            - /run/lock/lvm/:/run/lock/lvm/
+        #command: watch
+        command: zap_device
+

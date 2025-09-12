@@ -1,0 +1,145 @@
+---
+- name: "install ntp service"
+  hosts: ['{{hosts_string}}']
+  vars:
+    ansible_python_interpreter: '{{pythonPath}}'
+  gather_facts: no
+  tasks:
+    - block:
+        - include: ntpconf.yml
+      when: hcitype != 'ntpdate'
+
+    - block:
+        - name: close ntp service for host in ntpserver
+          service: name=ntpd state=stopped enabled=no
+          ignore_errors: True
+          failed_when: False
+
+        - name: check ntps container is running or install it
+          community.docker.docker_container:
+            name: '{{cname}}'
+            hostname: '{{cname}}'
+            image: '{{image_name}}'
+            network_mode: host
+            restart_policy: unless-stopped
+            env:
+                TZ: "Asia/Shanghai"
+                CHECK_PORT: '{{checkport}}'
+                CHECK_PROTOCOL: '{{checkprotol}}'
+            capabilities:
+              - 'SYS_TIME'
+            volumes:
+                - /var/lib/hciceph/{{cluster}}-addon/{{cname}}/ntp.conf:/etc/ntp.conf
+      when: hcitype == 'ntpserver' and checklisten == 'check'
+
+    - block:
+        - name: close ntp service for host in ntpserver
+          service: name=ntpd state=stopped enabled=no
+          ignore_errors: True
+          failed_when: False
+
+        - name: check ntps container is running or install it
+          community.docker.docker_container:
+            name: '{{cname}}'
+            hostname: '{{cname}}'
+            image: '{{image_name}}'
+            network_mode: host
+            restart_policy: unless-stopped
+            env:
+                TZ: "Asia/Shanghai"
+            capabilities:
+              - 'SYS_TIME'
+            volumes:
+                - /var/lib/hciceph/{{cluster}}-addon/{{cname}}/ntp.conf:/etc/ntp.conf
+      when: hcitype == 'ntpserver' and checklisten == 'nocheck'
+
+    - block:
+        - name: check ntpsc container is running or install it
+          community.docker.docker_container:
+            name: '{{cname}}'
+            hostname: '{{cname}}'
+            image: '{{image_name}}'
+            published_ports:
+              - '{{checkport}}:{{checkport}}/{{checkprotol}}'
+            restart_policy: unless-stopped
+            env:
+                TZ: "Asia/Shanghai"
+                CHECK_PORT: '{{checkport}}'
+                CHECK_PROTOCOL: '{{checkprotol}}'
+            capabilities:
+              - 'SYS_TIME'
+            volumes:
+                - /var/lib/hciceph/{{cluster}}-addon/{{cname}}/ntp.conf:/etc/ntp.conf
+      when: hcitype == 'ntpoutclient'  and checklisten == 'check'
+
+    - block:
+        - name: check ntpsc container is running or install it
+          community.docker.docker_container:
+            name: '{{cname}}'
+            hostname: '{{cname}}'
+            image: '{{image_name}}'
+            restart_policy: unless-stopped
+            env:
+                TZ: "Asia/Shanghai"
+            capabilities:
+              - 'SYS_TIME'
+            volumes:
+                - /var/lib/hciceph/{{cluster}}-addon/{{cname}}/ntp.conf:/etc/ntp.conf
+      when: hcitype == 'ntpoutclient'  and checklisten == 'nocheck'
+
+    - block:
+        - name: close ntp service for host in ntpserver
+          service: name=ntpd state=stopped enabled=no
+          ignore_errors: True
+          failed_when: False
+
+        - name: check ntpc container is running or install
+          community.docker.docker_container:
+            name: '{{cname}}'
+            image: '{{image_name}}'
+            network_mode: host
+            restart_policy: unless-stopped
+            env:
+                TZ: "Asia/Shanghai"
+                CHECK_PORT: '{{checkport}}'
+                CHECK_PROTOCOL: '{{checkprotol}}'
+            capabilities:
+              - 'SYS_TIME'
+            volumes:
+                - /var/lib/hciceph/{{cluster}}-addon/{{cname}}/ntp.conf:/etc/ntp.conf
+      when: hcitype == 'ntpclient' and checklisten == 'check'
+
+    - block:
+        - name: close ntp service for host in ntpserver
+          service: name=ntpd state=stopped enabled=no
+          ignore_errors: True
+          failed_when: False
+
+        - name: check ntpc container is running or install
+          community.docker.docker_container:
+            name: '{{cname}}'
+            image: '{{image_name}}'
+            network_mode: host
+            restart_policy: unless-stopped
+            env:
+                TZ: "Asia/Shanghai"
+            capabilities:
+              - 'SYS_TIME'
+            volumes:
+                - /var/lib/hciceph/{{cluster}}-addon/{{cname}}/ntp.conf:/etc/ntp.conf
+      when: hcitype == 'ntpclient' and checklisten == 'nocheck'
+
+    - block:
+        - name: start ntpdate container
+          community.docker.docker_container:
+            name: '{{cname}}'
+            image: '{{image_name}}'
+            env:
+                TZ: "Asia/Shanghai"
+                NTPMODE: 'ntpdate'
+                NTPSERVER: '{{ntpserver}}'
+            capabilities:
+              - 'SYS_TIME'
+            network_mode: host
+            command: watch
+      when: hcitype == 'ntpdate'

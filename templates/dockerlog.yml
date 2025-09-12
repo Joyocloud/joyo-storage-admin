@@ -1,0 +1,8 @@
+---
+- name: "docker logs info"
+  hosts: ['{{hosts_string}}']
+  gather_facts: no
+  tasks:
+    - name: docker logs container info
+      shell: docker logs {{cname}}
+

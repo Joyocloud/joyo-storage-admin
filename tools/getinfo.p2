@@ -1,0 +1,62 @@
+#!/usr/bin/env python
+import commands
+import sys
+import os
+import json
+
+def main(argv):
+    if len(argv) < 2:
+        print "Error parameter"
+        sys.exit(4)
+    name = argv[0]
+    command = argv[1]
+    if command == 'status':
+        cmd = "docker inspect " +  name
+    elif command == 'logsinfo':
+        cmd = "docker logs " +  name
+    elif command == 'osdnum':
+        osd_disk = argv[2]
+        if os.path.islink(osd_disk):
+	        realdisk = os.path.realpath(osd_disk)
+        else:
+            realdisk = osd_disk
+        cmd = "docker exec " +  name + " mount | grep " + realdisk + ' 2>/dev/null'
+    elif command == 'realdisk':
+        osd_disk = argv[2]
+        if os.path.islink(osd_disk):
+	        realdisk = os.path.realpath(osd_disk)
+        else:
+            realdisk = osd_disk
+        print realdisk
+        sys.exit(0)
+    elif command == 'iddisk':
+        osd_disk_list = argv[2].split(',')
+        wwnpath = '/dev/disk/by-id/'
+        iddisks = {}
+        for diskname in os.listdir(wwnpath):
+            if diskname[0:4] != 'wwn-' and diskname[0:9] != 'nvme-nvme':
+                continue
+            diskname = wwnpath + diskname
+            if os.path.islink(diskname):
+                linkdisk = os.path.realpath(diskname)
+            else:
+                linkdisk = diskname
+            if linkdisk in osd_disk_list:
+                iddisks[linkdisk] = diskname
+        if iddisks:
+            print json.dumps(iddisks)
+            sys.exit(0)
+        else:
+            print None
+            sys.exit(1)
+    else:
+        cmd = "docker exec " +  name + " " + command + ' 2>/dev/null'
+    (status, text) = commands.getstatusoutput(cmd)
+    print text
+    if status == 0:
+        sys.exit(0)
+    else:
+        sys.exit(1)
+
+if __name__ == "__main__":
+   main(sys.argv[1:])

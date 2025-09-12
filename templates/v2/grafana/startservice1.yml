@@ -1,0 +1,50 @@
+---
+- name: "install grafana service"
+  hosts: ['{{hosts_string}}']
+  vars:
+    ansible_python_interpreter: '{{pythonPath}}'
+  gather_facts: no
+  tasks:
+    - block:
+        - name: check grafana container is running or install it
+          community.docker.docker_container:
+            name: '{{cname}}'
+            hostname: '{{cname}}'
+            image: '{{image_name}}'
+            restart_policy: unless-stopped
+            log_driver: "json-file"
+            log_options:
+                max-size: "20m"
+                max-file: "5"
+            published_ports:
+              - '{{grafanaoutport}}:3000'
+            env:
+                TZ: "Asia/Shanghai"
+                CHECK_PORT: '{{checkport}}'
+                CHECK_PROTOCOL: '{{checkprotol}}'
+            links: 
+                - '{{zbxname}}'
+            volumes:
+                - /etc/localtime:/etc/localtime:ro
+      when: checklisten == 'check'
+
+    - block:
+        - name: check grafana container is running or install it
+          community.docker.docker_container:
+            name: '{{cname}}'
+            hostname: '{{cname}}'
+            image: '{{image_name}}'
+            restart_policy: unless-stopped
+            published_ports:
+              - '3000:3000'
+            log_driver: "json-file"
+            log_options:
+                max-size: "20m"
+                max-file: "5"
+            env:
+                TZ: "Asia/Shanghai"
+            links:
+                - '{{zbxname}}'
+            volumes:
+                - /etc/localtime:/etc/localtime:ro
+      when: checklisten == 'nocheck'

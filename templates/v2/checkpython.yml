@@ -1,0 +1,49 @@
+---
+- name: "check pip package"
+  hosts: ['{{hosts_string}}']
+  vars:
+    ansible_python_interpreter: '{{pythonPath}}'
+  gather_facts: no
+  tasks:
+    - name: check pip version
+      command: "{{pipPath}} --version"
+      register: pip_version
+      ignore_errors: True
+      changed_when: false
+
+    - block:
+        - name: copy pip wheel package
+          copy: 
+            src: pipwheel/
+            dest: /tmp/pipwheel
+
+        - name: install pip package
+          shell: "{{pythonPath}} /tmp/pipwheel/get-pip.py --no-index --find-links=/tmp/pipwheel"
+
+        - name: delete tmpfile for pip
+          file:
+            path: /tmp/pipwheel
+            state: absent
+      when: pip_version is failed    
+
+    - name: copy pip.conf
+      copy:
+        src: pip.conf
+        dest: /root/.pip/
+        mode: 0550
+
+    - name: pip install requests
+      pip:
+        executable: "{{pipPath}}"
+        name: requests
+        state: latest
+      register: requests_version
+      ignore_errors: True
+
+    - block:
+      - name: pip install requests
+        shell: "{{pipPath}} install requests"
+      when: requests_version is failed
+
+
+

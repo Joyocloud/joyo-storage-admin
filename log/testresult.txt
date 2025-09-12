@@ -1,0 +1,91 @@
+********** At 20190612-10-24-33 Start Run Net test: hcitest net -t 10 **********
+Test network bandwidth for cent71 and regdev.hciceph.com : 0
+Test network bandwidth for cent72 and regdev.hciceph.com : 0
+Test network bandwidth for cent73 and regdev.hciceph.com : 0
+Test network bandwidth for cent74 and regdev.hciceph.com : 0
+*********** At 20190612-10-24-44 End Run Net test: hcitest net -t 10 ***********
+
+
+********** At 20190612-10-25-57 Start Run Net test: hcitest net -t 10 **********
+Test network bandwidth for cent72 and regdev.hciceph.com : 0
+*********** At 20190612-10-25-59 End Run Net test: hcitest net -t 10 ***********
+
+
+********** At 20190612-10-31-03 Start Run Net test: hcitest net -t 10 **********
+Test network bandwidth for cent72 and regdev.hciceph.com : 0
+*********** At 20190612-10-32-46 End Run Net test: hcitest net -t 10 ***********
+
+
+********** At 20190612-10-38-19 Start Run Net test: hcitest net -t 10 **********
+********** At 20190612-10-38-48 Start Run Net test: hcitest net -t 10 **********
+Test network bandwidth for cent72 and regdev.hciceph.com : 2.85 Gbits/sec
+*********** At 20190612-10-39-00 End Run Net test: hcitest net -t 10 ***********
+
+
+********** At 20200610-09-59-59 Start Run Net test: hcitest net -t 10 **********
+Test network bandwidth for cent75 and regdev.hciceph.com : 0
+Test network bandwidth for cent76 and regdev.hciceph.com : 0
+Test network bandwidth for cent77 and regdev.hciceph.com : 0
+*********** At 20200610-10-00-06 End Run Net test: hcitest net -t 10 ***********
+
+
+********** At 20200610-10-01-35 Start Run Net test: hcitest net -t 10 **********
+Test network bandwidth for cent75 and regdev.hciceph.com : 0
+Test network bandwidth for cent76 and regdev.hciceph.com : 0
+Test network bandwidth for cent77 and regdev.hciceph.com : 0
+*********** At 20200610-10-01-40 End Run Net test: hcitest net -t 10 ***********
+
+
+********** At 20200610-10-19-05 Start Run Net test: hcitest net -t 10 **********
+Test network bandwidth for cent75 and regdev.hciceph.com : 0
+Test network bandwidth for cent76 and regdev.hciceph.com : 0
+Test network bandwidth for cent77 and regdev.hciceph.com : 0
+*********** At 20200610-10-19-10 End Run Net test: hcitest net -t 10 ***********
+
+
+********** At 20200610-15-23-49 Start Run dd test: hcitest dd sread bs=4k count=100000 **********
+********** At 20200610-15-25-30 Start Run dd test: hcitest dd sread bs=4k count=100000 **********
+*********** At 20200610-15-25-30 End Run dd test: hcitest dd sread bs=4k count=100000 ***********
+
+
+********** At 20200610-15-25-44 Start Run dd test: hcitest dd sread bs=4k count=100000 **********
+*********** At 20200610-15-28-38 End Run dd test: hcitest dd sread bs=4k count=100000 ***********
+
+
+********** At 20200610-15-31-14 Start Run dd test: hcitest dd lread bs=4M count=1000 **********
+*********** At 20200610-15-31-47 End Run dd test: hcitest dd lread bs=4M count=1000 ***********
+
+
+********** At 20200610-15-32-24 Start Run fio test: hcitest fio sread bs=4k runtime=20 iodepth=4 jobs=16 **********
+	fio op     OSDID host     disk                     : bw               iops     clat             clat99.5         util            
+	fio sread  5001  cent75   /dev/sdb                 : 16.4MiB/s        4188     15179.83(usec)   29(msec)         96.83%                         
+	fio sread  5002  cent75   /dev/sdc                 : 14.8MiB/s        3792     16772.60(usec)   32(msec)         95.33%                         
+	fio sread  5003  cent75   /dev/sdd                 : 40.4MiB/s        10.4k    4770.63(usec)    40633(usec)      81.95%                         
+	fio sread  5004  cent76   /dev/sdb                 : 18.4MiB/s        4717     13529.76(usec)   24(msec)         98.74%                         
+	fio sread  5005  cent76   /dev/sdc                 : 18.2MiB/s        4672     13662.28(usec)   25(msec)         98.93%                         
+	fio sread  5006  cent76   /dev/sdd                 : 47.0MiB/s        12.3k    4162143.99(nsec) 27919(usec)      93.34%                         
+	fio sread  5007  cent77   /dev/sdb                 : 17.1MiB/s        4377     14584.78(usec)   27(msec)         98.95%                         
+	fio sread  5008  cent77   /dev/sdc                 : 18.9MiB/s        4843     13182.71(usec)   24(msec)         97.36%                         
+	fio sread  5009  cent77   /dev/sdd                 : 49.8MiB/s        12.8k    3983.87(usec)    16319(usec)      94.85%                         
+*********** At 20200610-15-36-11 End Run fio test: hcitest fio sread bs=4k runtime=20 iodepth=4 jobs=16 ***********
+
+
+********** At 20200610-15-37-46 Start Run rados test: hcitest rados small pool=rbd bs=4096 runtime=20 jobs=16 **********
+	 write    0.543388(MB/sec) 139      0.114786(s)      
+	 seq      1.56956(MB/sec)  401      0.0397176(s)     
+	 rand     2.71657(MB/sec)  695      0.0229945(s)     
+*********** At 20200610-15-39-03 End Run rados test: hcitest rados small pool=rbd bs=4096 runtime=20 jobs=16 ***********
+
+
+********** At 20200610-15-39-12 Start Run rados test: hcitest rados large pool=rbd bs=4096000 runtime=20 jobs=16 **********
+	 write    5.72115(MB/sec)  1        10.5937(s)       
+	 seq      52.1234(MB/sec)  13       1.18034(s)       
+	 rand     116.683(MB/sec)  29       0.533678(s)      
+*********** At 20200610-15-40-27 End Run rados test: hcitest rados large pool=rbd bs=4096000 runtime=20 jobs=16 ***********
+
+
+********** At 20200610-15-40-52 Start Run rbd test: hcitest rbd sread pool=rbd bs=4K total=100M jobs=16 **********
+	
+*********** At 20200610-15-41-17 End Run rbd test: hcitest rbd sread pool=rbd bs=4K total=100M jobs=16 ***********
+
+

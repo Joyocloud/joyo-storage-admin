@@ -1,0 +1,9 @@
+---
+- name: "stop osd container"
+  hosts: ['{{hosts_string}}']
+  gather_facts: no
+  tasks:
+    - name: stop osd container
+      shell: docker stop {{cname}}
+      failed_when: False
+

@@ -1,0 +1,6 @@
+# RbdDevice     Parameters
+# add /etc/fstab
+# /dev/rbd/poolname/imagename   /mnt/foo    xfs defaults,_netdev  0 0
+
+#poolname/imagename id=hciclient,keyring=/etc/ceph/ClusterName.client.hciclient.keyring
+

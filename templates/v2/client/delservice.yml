@@ -1,0 +1,68 @@
+---
+- name: "delete container service"
+  hosts: ['{{hosts_string}}']
+  vars:
+    ansible_python_interpreter: '{{pythonPath}}'
+  gather_facts: no
+  tasks:
+    - name: Delete container
+      community.docker.docker_container:
+        name: '{{cname}}'
+        state: absent
+
+    - name: delete the config file and data
+      file:
+        path: /var/lib/hciceph/{{cluster}}/{{mvpath}}
+        state: absent
+
+    - name: delete the config2 file and data
+      file:
+        path: /var/lib/hciceph/{{cluster}}-addon/{{mvpath}}
+        state: absent
+
+    - name: delete hc command
+      file:
+        path: /usr/bin/hc
+        state: absent
+
+    - name: delete hclient command
+      file:
+        path: /usr/bin/hclient
+        state: absent
+
+    - name: stat the rbd file
+      stat:
+        path: /usr/bin/rbd
+      register: st
+      ignore_errors: True
+
+    - name: delete rbd command
+      file:
+        path: /usr/bin/rbd
+        state: absent
+      when: st.stat.size < 200
+      ignore_errors: True
+
+    - name: stat the rbd-nbd file
+      stat:
+        path: /usr/bin/rbd-nbd
+      register: st
+      ignore_errors: True
+
+    - name: delete rbd-nbd command
+      file:
+        path: /usr/bin/rbd-nbd
+        state: absent
+      when: st.stat.size < 200
+      ignore_errors: True
+
+    - name: delete rbdmap command
+      file:
+        path: /usr/bin/rbdmap
+        state: absent
+
+    - name: delete rbdmap.service command
+      file:
+        path: /usr/lib/systemd/system/rbdmap.service
+        state: absent
+

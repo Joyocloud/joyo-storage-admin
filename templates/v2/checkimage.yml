@@ -1,0 +1,11 @@
+---
+- name: "check docker image"
+  hosts: ['{{hosts_string}}']
+  vars:
+    ansible_python_interpreter: '{{pythonPath}}'
+  gather_facts: no
+  tasks:
+    - name: pull image
+      community.docker.docker_image_pull:
+        name: '{{imageurl}}'
+        tag: '{{imagetag}}'

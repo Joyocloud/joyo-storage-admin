@@ -1,0 +1,6 @@
+Timer:
+  - ID: 1
+    name: 'timer_update_status'
+    interval: 300
+    command: "update-status.py"
+

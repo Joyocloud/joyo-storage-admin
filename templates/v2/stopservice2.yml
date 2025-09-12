@@ -1,0 +1,15 @@
+---
+- name: "stop container"
+  hosts: ['{{hosts_string}}']
+  gather_facts: no
+  tasks:
+    - name: stop container
+      shell: docker stop {{cname}}
+      ignore_errors: True
+      failed_when: False
+      register: result
+
+    - block:
+        - fail: msg={{result.stderr}}
+          when: '"Cannot connect to the Docker daemon" in result.stderr'
+      when: result.stderr is defined

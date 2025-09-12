@@ -1,0 +1,15 @@
+---
+- name: "delete all data"
+  hosts: ['{{hosts_string}}']
+  gather_facts: no
+  tasks:
+    - name: delete the config file and data
+      file:
+        path: /var/lib/hciceph/{{cluster}}/
+        state: absent
+    - name: delete the config2 file and data
+      file:
+        path: /var/lib/hciceph/{{cluster}}-addon/
+        state: absent
+
+

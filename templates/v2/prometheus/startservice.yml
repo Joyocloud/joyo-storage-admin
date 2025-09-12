@@ -1,0 +1,68 @@
+---
+- name: "install prometheus service"
+  hosts: ['{{hosts_string}}']
+  vars:
+    ansible_python_interpreter: '{{pythonPath}}'
+  gather_facts: no
+  tasks:
+    - name: check prometheus for prometheus.yml is exist
+      stat: path=/var/lib/hciceph/{{cluster}}-addon/{cname}}/prometheus.yml
+      register: promyaml
+
+    - name: delete the prometheus yml dir
+      file:
+        path: /var/lib/hciceph/{{cluster}}-addon/{{cname}}
+        state: absent
+      when: promyaml.stat.exists and not promyaml.stat.isreg
+
+    - name: create directory for prometheus.yml data
+      file:
+        path: /var/lib/hciceph/{{cluster}}-addon/{{cname}}/
+        state: directory
+
+    - name: copy prometheus.yml file
+      template:
+        src: prometheus.yml
+        dest: /var/lib/hciceph/{{cluster}}-addon/{{cname}}/
+
+    - block:
+        - name: check prometheus container is running or install it
+          community.docker.docker_container:
+            name: '{{cname}}'
+            hostname: '{{cname}}'
+            image: '{{image_name}}'
+            restart_policy: unless-stopped
+            log_driver: "json-file"
+            log_options:
+                max-size: "20m"
+                max-file: "5"
+            published_ports:
+              - '{{promoutport}}:9090'
+            env:
+                TZ: "Asia/Shanghai"
+                CHECK_PORT: '{{checkport}}'
+                CHECK_PROTOCOL: '{{checkprotol}}'
+            volumes:
+                - /etc/localtime:/etc/localtime:ro
+                - /var/lib/hciceph/{{cluster}}-addon/{{cname}}/prometheus.yml:/etc/prometheus/prometheus.yml
+      when: checklisten == 'check'
+
+    - block:
+        - name: check prometheus container is running or install it
+          community.docker.docker_container:
+            name: '{{cname}}'
+            hostname: '{{cname}}'
+            image: '{{image_name}}'
+            restart_policy: unless-stopped
+            published_ports:
+              - '{{promoutport}}:9090'
+            log_driver: "json-file"
+            log_options:
+                max-size: "20m"
+                max-file: "5"
+            env:
+                TZ: "Asia/Shanghai"
+            volumes:
+                - /etc/localtime:/etc/localtime:ro
+                - /var/lib/hciceph/{{cluster}}-addon/{{cname}}/prometheus.yml:/etc/prometheus/prometheus.yml
+      when: checklisten == 'nocheck'

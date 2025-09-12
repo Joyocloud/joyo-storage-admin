@@ -1,0 +1,70 @@
+---
+- name: "check pip package"
+  hosts: ['{{hosts_string}}']
+  gather_facts: no
+  tasks:
+    - name: check pip version
+      command: pip --version
+      register: pip_version
+      ignore_errors: True
+      changed_when: false
+
+    - block:
+        - name: copy pip wheel package
+          copy: 
+            src: pipwheel/
+            dest: /tmp/pipwheel
+
+        - name: install pip package
+          shell: python /tmp/pipwheel/get-pip.py --no-index --find-links=/tmp/pipwheel
+
+        - name: delete tmpfile for pip
+          file:
+            path: /tmp/pipwheel
+            state: absent
+      when: pip_version is failed    
+
+    - name: try to find urlib3 for python
+      shell: pip list 2>/dev/null | grep urllib3
+      register: urlversion
+      ignore_errors: True
+      changed_when: False
+
+    - block:  
+      - name: copy urllib3 wheel package
+        copy:
+          src: dockerwheel/urllib3-1.25.6-py2.py3-none-any.whl
+          dest: /tmp/urllib3-1.25.6-py2.py3-none-any.whl
+
+      - name: install urllib3 for python
+        shell: pip install /tmp/urllib3-1.25.6-py2.py3-none-any.whl
+
+      - name: delete tmpfile for urllib3
+        file:
+          path: /tmp/urllib3-1.25.6-py2.py3-none-any.whl
+          state: absent
+      when: '"1.25.6" not in urlversion.stdout'
+
+    - name: try to find docker for python
+      shell: pip list 2>/dev/null | grep docker | awk '{print $2}'
+      register: dversion
+      changed_when: False
+
+    - block:
+        - name: copy docker wheel package
+          copy: 
+            src: dockerwheel/
+            dest: /tmp/dockerwheel
+
+        - name: install request for docker python
+          shell: pip install --no-index --find-links=/tmp/dockerwheel requests==2.22.0
+
+        - name: install docker for python
+          shell: pip install --no-index --find-links=/tmp/dockerwheel docker==4.1.0
+
+        - name: delete tmpfile for docker
+          file:
+            path: /tmp/dockerwheel
+            state: absent
+      when: '"4.1.0" not in dversion.stdout'
+

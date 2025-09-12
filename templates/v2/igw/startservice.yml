@@ -1,0 +1,68 @@
+---
+- name: "install iscsigw service"
+  hosts: ['{{hosts_string}}']
+  vars:
+    ansible_python_interpreter: '{{pythonPath}}'
+  gather_facts: no
+  tasks:
+    - block:
+        - name: check iscsigw container is running or install it
+          community.docker.docker_container:
+            name: '{{cname}}'
+            #hostname: '{{cname}}'
+            image: '{{image_name}}'
+            restart_policy: unless-stopped
+            privileged: yes
+            network_mode: host
+            pid_mode: host
+            capabilities:
+              - 'ALL'
+            log_driver: "json-file"
+            log_options:
+                max-size: "20m"
+                max-file: "5"
+            env:
+                TZ: "Asia/Shanghai"
+                KV_TYPE: 'etcd'
+                ETCD_ENDPOINTS: '{{endpoints}}'
+                CLUSTER: '{{cluster}}'
+                CHECK_PORT: '{{checkport}}'
+                CHECK_PROTOCOL: '{{checkprotol}}'
+                HOSTSVC: 'igw'
+            volumes:
+                - /etc/localtime:/etc/localtime:ro
+                - /lib/modules:/lib/modules
+                - /dev/:/dev/
+                - /sys/:/sys/
+                - /run/systemd/journal/:/run/systemd/journal/
+      when: checklisten == 'check'
+
+    - block:
+        - name: check iscsigw container is running or install it
+          community.docker.docker_container:
+            name: '{{cname}}'
+            #hostname: '{{cname}}'
+            image: '{{image_name}}'
+            restart_policy: unless-stopped
+            privileged: yes
+            network_mode: host
+            pid_mode: host
+            capabilities:
+              - 'ALL'
+            log_driver: "json-file"
+            log_options:
+                max-size: "20m"
+                max-file: "5"
+            env:
+                TZ: "Asia/Shanghai"
+                KV_TYPE: 'etcd'
+                ETCD_ENDPOINTS: '{{endpoints}}'
+                CLUSTER: '{{cluster}}'
+                HOSTSVC: 'igw'
+            volumes:
+                - /etc/localtime:/etc/localtime:ro
+                - /lib/modules:/lib/modules
+                - /dev/:/dev/
+                - /sys/:/sys/
+                - /run/systemd/journal/:/run/systemd/journal/
+      when: checklisten == 'nocheck'

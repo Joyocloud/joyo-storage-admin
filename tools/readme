@@ -1,0 +1,12 @@
+rm -fr dist build
+pyinstaller -F hc.py
+
+we don't use pyinstaller for getinfo.py and dockerconf.py.
+
+gcc usetcpport.c -o usetcpport.aarch64
+gcc useudpport.c -o useudpport.aarch64
+
+
+scp 192.168.200.6:///hciwork/mywork/hciceph-ansible/tools/rgwMultiSite.py .
+scp 192.168.200.6:///hciwork/mywork/hciceph-ansible/tools/rgwMultiTools.sh .
+scp 192.168.200.6:///hciwork/mywork/hciceph-ansible/tools/rgwMulti* .

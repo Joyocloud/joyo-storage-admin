@@ -1,0 +1,54 @@
+---
+- name: "install mgr service"
+  hosts: ['{{hosts_string}}']
+  vars:
+    ansible_python_interpreter: '{{pythonPath}}'
+  gather_facts: no
+  tasks:
+    - block:
+        - name: check mgr container is running or install it
+          community.docker.docker_container:
+            name: '{{cname}}'
+            image: '{{image_name}}'
+            network_mode: host
+            restart_policy: unless-stopped
+            log_driver: "json-file"
+            log_options:
+                max-size: "20m"
+                max-file: "5"
+            env:
+                TZ: "Asia/Shanghai"
+                KV_TYPE: 'etcd'
+                ETCD_ENDPOINTS: '{{endpoints}}'
+                CLUSTER: '{{cluster}}'
+                CHECK_PORT: '{{checkport}}'
+                CHECK_PROTOCOL: '{{checkprotol}}'
+                HOSTSVC: 'mgr'
+            volumes:
+                - /etc/localtime:/etc/localtime:ro
+                - /var/lib/hciceph/{{cluster}}/:/var/lib/ceph/
+            command: mgr
+      when: checklisten == 'check'
+
+    - block:
+        - name: check mgr container is running or install it
+          community.docker.docker_container:
+            name: '{{cname}}'
+            image: '{{image_name}}'
+            network_mode: host
+            restart_policy: unless-stopped
+            log_driver: "json-file"
+            log_options:
+                max-size: "20m"
+                max-file: "5"
+            env:
+                TZ: "Asia/Shanghai"
+                KV_TYPE: 'etcd'
+                ETCD_ENDPOINTS: '{{endpoints}}'
+                CLUSTER: '{{cluster}}'
+                HOSTSVC: 'mgr'
+            volumes:
+                - /etc/localtime:/etc/localtime:ro
+                - /var/lib/hciceph/{{cluster}}/:/var/lib/ceph/
+            command: mgr
+      when: checklisten == 'nocheck'

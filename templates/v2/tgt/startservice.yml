@@ -1,0 +1,83 @@
+---
+- name: "install tgt service"
+  hosts: ['{{hosts_string}}']
+  vars:
+    ansible_python_interpreter: '{{pythonPath}}'
+  gather_facts: no
+  tasks:
+    - name: create folder for tgtd
+      file:
+        path: /var/lib/hciceph/{{cluster}}-addon/{{cname}}
+        state: directory
+
+    - name: copy librbd.conf file
+      copy:
+        src: /hciceph/data/librbd.conf
+        dest: /var/lib/hciceph/{{cluster}}-addon/{{cname}}
+        force: yes
+        mode: 0640
+      ignore_errors: True
+
+    - block:
+        - name: check tgt container is running or install it
+          community.docker.docker_container:
+            name: '{{cname}}'
+            #hostname: '{{cname}}'
+            image: '{{image_name}}'
+            restart_policy: unless-stopped
+            privileged: yes
+            network_mode: host
+            pid_mode: host
+            capabilities:
+              - 'ALL'
+            log_driver: "json-file"
+            log_options:
+                max-size: "20m"
+                max-file: "5"
+            env:
+                TZ: "Asia/Shanghai"
+                KV_TYPE: 'etcd'
+                ETCD_ENDPOINTS: '{{endpoints}}'
+                CLUSTER: '{{cluster}}'
+                CHECK_PORT: '{{checkport}}'
+                CHECK_PROTOCOL: '{{checkprotol}}'
+                HOSTSVC: 'tgt'
+            volumes:
+                - /etc/localtime:/etc/localtime:ro
+                - /lib/modules:/lib/modules
+                - /dev/:/dev/
+                - /sys/:/sys/
+                - /run/systemd/journal/:/run/systemd/journal/
+                - /var/lib/hciceph/{{cluster}}-addon/{{cname}}:/etc/tgt/conf.d/
+      when: checklisten == 'check'
+
+    - block:
+        - name: check tgt container is running or install it
+          community.docker.docker_container:
+            name: '{{cname}}'
+            #hostname: '{{cname}}'
+            image: '{{image_name}}'
+            restart_policy: unless-stopped
+            privileged: yes
+            network_mode: host
+            pid_mode: host
+            capabilities:
+              - 'ALL'
+            log_driver: "json-file"
+            log_options:
+                max-size: "20m"
+                max-file: "5"
+            env:
+                TZ: "Asia/Shanghai"
+                KV_TYPE: 'etcd'
+                ETCD_ENDPOINTS: '{{endpoints}}'
+                CLUSTER: '{{cluster}}'
+                HOSTSVC: 'tgt'
+            volumes:
+                - /etc/localtime:/etc/localtime:ro
+                - /lib/modules:/lib/modules
+                - /dev/:/dev/
+                - /sys/:/sys/
+                - /run/systemd/journal/:/run/systemd/journal/
+                - /var/lib/hciceph/{{cluster}}-addon/{{cname}}:/etc/tgt/conf.d/
+      when: checklisten == 'nocheck'

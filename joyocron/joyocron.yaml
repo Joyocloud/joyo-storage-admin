@@ -1,0 +1,24 @@
+Timer:
+  - ID: 1
+    name: 'timer_test'
+    interval: 15
+    command: "update-status"
+Date:
+  - ID: 2
+    name: 'weekday_test'
+    year: null
+    month: null
+    day: null
+    weekday: [1,2,3,4,5,6,7]
+    hour: [0,15]
+    minute: [38]
+    command: "update-status"
+  - ID: 3
+    name: 'date_test'
+    year: null
+    month: [1]
+    day: [1,10,20,30]
+    weekday: null
+    hour: [0,12]
+    minute: [0]
+    command: "update-status"

@@ -1,0 +1,41 @@
+---
+- name: "delete container service"
+  hosts: ['{{hosts_string}}']
+  gather_facts: no
+  tasks:
+    - name: Delete container
+      docker_container:
+        name: '{{cname}}'
+        state: absent
+
+    - name: delete cloudclient some file
+      file:
+        path: "{{ item }}"
+        state: absent
+      with_items:
+        - /usr/bin/hc
+        - /usr/bin/rbd
+        - /usr/bin/ceph
+        - /usr/bin/ceph-rbdnamer
+        - /usr/bin/rados
+        - /usr/lib64/python2.7/site-packages/rbd.so
+        - /usr/lib64/python2.7/site-packages/rados.so
+        - /usr/lib64/python2.7/site-packages/rgw.so
+        - /usr/lib64/python2.7/site-packages/cephfs.so
+        - /usr/lib/python2.7/site-packages/ceph_argparse.py
+        - /usr/lib/python2.7/site-packages/ceph_argparse.pyc
+        - /usr/lib/python2.7/site-packages/ceph_argparse.pyo
+        - /usr/lib/python2.7/site-packages/ceph_daemon.py
+        - /usr/lib/python2.7/site-packages/ceph_daemon.pyc
+        - /usr/lib/python2.7/site-packages/ceph_daemon.pyo
+        - /usr/lib/python2.7/site-packages/prettytable.py
+        - /usr/lib/python2.7/site-packages/prettytable.pyc
+        - /usr/lib/python2.7/site-packages/prettytable.pyo
+        - /etc/ceph
+        - /usr/lib64/hciceph
+        - /etc/ld.so.conf.d/hciceph.conf
+        - /etc/yum.repos.d/hciceph.repo
+
+    - name: update ldconfig
+      command: /usr/sbin/ldconfig
+
